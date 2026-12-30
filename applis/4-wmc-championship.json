@@ -1,0 +1,10 @@
+{
+  "nom": "WMC Championship",
+  "accroche": "La course en gyroroue",
+  "texte": "Un jeu de course en 3D, fait avec Unity. On pilote une gyroroue sur quatre circuits, dont une boucle dans Paris qui passe sous un tunnel de pierre.",
+  "points": ["Course libre et championnat", "Quatre circuits", "Parties en Wi-Fi à l’essai"],
+  "scene": "course",
+  "couleurs": {"fond": "#ffd23f", "encre": "#221503", "fil": "#d3182f"},
+  "boutiques": [{"type": "manuel", "nom": "Android", "statut": "Prototype"}],
+  "liens": []
+}

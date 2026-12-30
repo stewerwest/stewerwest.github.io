@@ -1,0 +1,17 @@
+{
+  "nom": "Vivavoix",
+  "accroche": "Le clavier qui écrit ce que tu dis",
+  "texte": "Une dictée vocale en français qui marche dans toutes les applications. La voix est transformée en texte sur l’appareil, sans connexion, sans compte et sans publicité.",
+  "points": ["Dictée relue et ponctuée", "Traduction de la voix", "Interprète à deux sur téléphone"],
+  "scene": "vivavoix",
+  "couleurs": {"fond": "#ff7354", "encre": "#2b0a04", "fil": "#fff1dc"},
+  "boutiques": [
+    {"type": "microsoft", "nom": "Windows", "id": "9PL1QG3492SG"},
+    {"type": "google", "nom": "Android", "id": "fr.vivavoix.app", "attente": "Bientôt"},
+    {"type": "apple", "nom": "iPhone", "recherche": "Vivavoix", "attente": "Bientôt"}
+  ],
+  "liens": [
+    {"nom": "Voir le site", "url": "https://stewerwest.github.io/vivavoix-android/"},
+    {"nom": "Code source libre", "url": "https://github.com/stewerwest/vivavoix-android"}
+  ]
+}

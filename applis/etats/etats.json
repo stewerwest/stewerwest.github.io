@@ -1,0 +1,23 @@
+{
+ "apple:Vivavoix": {
+  "en_ligne": false
+ },
+ "apple:paris.wmc.ios": {
+  "en_ligne": false
+ },
+ "google:fr.vivavoix.app": {
+  "en_ligne": false
+ },
+ "google:paris.wmc.app": {
+  "date": "",
+  "en_ligne": true,
+  "url": "https://play.google.com/store/apps/details?id=paris.wmc.app",
+  "version": "1.26.5"
+ },
+ "microsoft:9PL1QG3492SG": {
+  "date": "2026-12-29",
+  "en_ligne": true,
+  "url": "https://apps.microsoft.com/detail/9PL1QG3492SG",
+  "version": ""
+ }
+}

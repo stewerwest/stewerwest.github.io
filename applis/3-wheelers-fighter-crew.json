@@ -1,0 +1,10 @@
+{
+  "nom": "Wheelers Fighter Crew",
+  "accroche": "Le jeu de combat du crew",
+  "texte": "Un jeu de combat en 2D, dessiné comme à l’époque des bornes d’arcade. Neuf combattants, sept décors, des coups spéciaux et des furies.",
+  "points": ["Commandes tactiles", "Manette", "Téléphone et Android TV"],
+  "scene": "combat",
+  "couleurs": {"fond": "#3b2370", "encre": "#fff3dc", "fil": "#7df2c9"},
+  "boutiques": [{"type": "manuel", "nom": "Android", "statut": "Bêta privée"}],
+  "liens": []
+}

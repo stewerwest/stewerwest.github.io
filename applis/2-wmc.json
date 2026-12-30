@@ -1,0 +1,14 @@
+{
+  "nom": "WMC",
+  "accroche": "L’appli du crew de gyroroue",
+  "texte": "L’application de l’association Wheelers Master Crew. Elle réunit ce qu’il faut pour rouler ensemble, à Paris et au-delà.",
+  "points": ["Agenda des sorties", "45 221 points de recharge 230 V en France", "Position du groupe en direct", "Chronos des courses"],
+  "scene": "wmc",
+  "legende": "Écrans de la version en préparation",
+  "couleurs": {"fond": "#d3182f", "encre": "#ffffff", "fil": "#ffe9d2"},
+  "boutiques": [
+    {"type": "google", "nom": "Android", "id": "paris.wmc.app"},
+    {"type": "apple", "nom": "iPhone", "id": "paris.wmc.ios", "attente": "En test"}
+  ],
+  "liens": [{"nom": "Voir le site de l’association", "url": "https://wmc.paris/"}]
+}
