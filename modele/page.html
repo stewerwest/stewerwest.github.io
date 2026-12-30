@@ -5,55 +5,88 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Younès Dakiche</title>
 <meta name="claude:search" content="CV en ligne et portfolio de Younès Dakiche, technicien informatique et créateur d'applications. Page illustrée et animée : une gyroroue suit un fil de lumière à travers ses applications, ses jeux, son parcours informatique, son association, ses images en relief et ses textiles imprimés.">
-<meta name="description" content="Technicien informatique depuis vingt ans et créateur d’applications avec l’IA : Vivavoix, WMC et deux jeux.">
+<meta name="description" content="Technicien IT indépendant (YourProxIT). Applications Windows, Android et iOS, sites web et orchestration d’agents IA.">
 <link rel="canonical" href="https://stewerwest.github.io/">
 <meta property="og:title" content="Younès Dakiche">
-<meta property="og:description" content="Technicien informatique et créateur d’applications.">
+<meta property="og:description" content="Technicien IT indépendant. Applications, sites web et orchestration d’agents IA.">
 <meta property="og:image" content="https://stewerwest.github.io/img/heros.webp">
 <meta name="theme-color" content="#1b1320">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b1320'/%3E%3Ccircle cx='16' cy='18' r='9' fill='none' stroke='%237df2c9' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="preload" href="polices/anybody.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
+<script>{let a=null;try{a=localStorage.getItem("animations")}catch{}if(a==="oui"||(a!=="non"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)){const c=document.documentElement.classList;c.add("anime","debut");setTimeout(()=>c.remove("debut"),2500)}}</script>
 </head>
 <body>
-<header class="bande heros" id="haut">
-<nav aria-label="Rubriques"><a href="#applications">Applications</a><a href="#informatique">Informatique</a><a href="#association">Association</a><a href="#relief">Relief</a><a href="#atelier">Atelier</a><a href="#contact">Contact</a><button type="button" id="mouvement" aria-pressed="true">Couper les animations</button></nav>
+<header class="bande heros" id="haut"><div class="plateau-h">
+<nav aria-label="Rubriques"><a href="#applications">Applications</a><a href="#ia">Expertise IA</a><a href="#sites">Sites web</a><a href="#informatique">Informatique</a><a href="#association">Association</a><a href="#relief">Image 3D</a><a href="#atelier">Textile</a><a href="#contact">Contact</a><button type="button" id="mouvement">Couper les animations</button></nav>
 <div class="dans">
 <div class="dit">
 <h1><span>Younès</span> <span>Dakiche</span></h1>
-<p class="chapeau">Technicien informatique depuis vingt ans. Et créateur d’applications, que j’écris avec l’intelligence artificielle.</p>
-<p class="portes"><a class="plein" href="#applications">Voir mes applications</a><a href="#informatique">Mon parcours informatique</a><a href="cv.pdf" id="lien-cv">CV en PDF</a></p>
+<p class="metier"><span class="lu">Support IT, expertise IA, applications, sites web et image 3D</span><span class="tourne" aria-hidden="true">Support IT</span></p>
+<p class="chapeau">Technicien IT indépendant, YourProxIT. Applications, sites web et orchestration d’agents IA.</p>
+<p class="portes"><a class="plein" href="#applications">Applications</a><a href="#ia">Expertise IA</a><a href="#informatique">Parcours IT</a><a href="cv.pdf" id="lien-cv">CV en PDF</a><button type="button" id="lancer" hidden>Voir la version animée</button></p>
 </div>
-<div class="tableau"><img src="img/heros.webp" alt="Illustration : un pilote de gyroroue sort d’un tunnel de pierre et regarde Notre-Dame au crépuscule, une traînée de lumière verte autour de lui" width="1000" height="1022" fetchpriority="high">
-<svg viewBox="0 0 1086 1110" aria-hidden="true"><path id="trainee" d="M585 190C480 235 215 330 216 432C218 512 520 520 690 545C800 562 888 590 886 640C884 730 640 745 480 800C380 835 340 850 352 880C370 905 250 900 250 945C255 985 330 1000 400 1008"/></svg>
-<div class="petales" aria-hidden="true"></div></div>
+<div class="tableau"><div class="toile-h"><img src="img/heros.webp" alt="Illustration : un pilote de gyroroue sort d’un tunnel de pierre et regarde Notre-Dame au crépuscule, une traînée de lumière verte autour de lui" width="1000" height="1022" fetchpriority="high">
+<svg viewBox="0 0 1086 1110" aria-hidden="true"><mask id="devant"><rect width="1086" height="1110" fill="#fff"/><path d="M560 190Q700 180 735 330L830 560Q850 700 760 740L740 1000H590L560 760Q440 700 470 560L540 420Z" fill="#000"/></mask><path mask="url(#devant)" id="trainee" d="M585 190C480 235 215 330 216 432C218 512 520 520 690 545C800 562 888 590 886 640C884 730 640 745 480 800C380 835 340 850 352 880C370 905 250 900 250 945C255 985 330 1000 400 1008"/></svg>
+<div class="petales" aria-hidden="true"></div></div></div>
 </div>
-</header>
+<div class="arches" aria-hidden="true"></div>
+<div class="intro" id="applications"><h2>Applications</h2><p class="chapeau">Conception, développement, tests et publication sur Windows, Android et iOS.</p></div>
+</div></header>
 
 <main>
-<section class="bande intro" id="applications">
-<div class="dans"><h2>Mes applications</h2><p class="chapeau">On appelle ça le vibe coding. Je pars d’un besoin, je dirige l’IA qui écrit le code, je teste sur de vrais appareils, je corrige, puis je publie.</p></div>
+<!--APPLIS-->
+
+<section class="bande ia" id="ia">
+<div class="dans">
+<div class="dit"><h2>Expertise IA</h2>
+<p class="chapeau">Orchestration d’agents Claude et Codex, du cahier des charges à la mise en production.</p></div>
+<figure class="reseau"><svg viewBox="0 0 640 470" role="img" aria-label="Quatre agents, Claude et Codex sur Mac et sur PC, reliés à une décision humaine"></svg></figure>
+<div class="cartes">
+<article><h3>Orchestration multi-agents</h3><p>Pour l’app WMC, quatre agents : deux Claude et deux Codex, sur Mac et sur PC. Rôles séparés, messagerie commune, ressources réservées, relance automatique.</p></article>
+<article><h3>Développement en parallèle</h3><p>Un agent Android et un agent iOS partent du même code et travaillent chacun de leur côté. Un coordinateur réunit les deux en une seule version.</p></article>
+<article><h3>Qualité et sécurité</h3><p>Compilation et tests à chaque demande. Aucun secret dans le code. Publication soumise à mon accord.</p></article>
+<article><h3>Compétences sur mesure</h3><p>Des audits réutilisables que les agents appliquent seuls : applications mobiles, web et outils PowerShell.</p></article>
+<article><h3>IA embarquée</h3><p>Reconnaissance vocale en français directement sur l’appareil, hors ligne, dans Vivavoix.</p></article>
+<article><h3>IA en entreprise</h3><p>Deux formations créées chez Giphar, pour le marketing et la logistique.</p></article>
+</div>
+<p class="outils-ia">Claude Code, Codex, ChatGPT, Gemini, Midjourney, Stable Diffusion, Kling, Veo</p>
+</div>
 </section>
 
-<!--APPLIS-->
+<section class="bande sites" id="sites">
+<div class="dans">
+<div class="tete"><h2>Sites web</h2><p class="chapeau">Conception, direction artistique et développement, jusqu’à la 3D en temps réel.</p></div>
+<div class="vitrine">
+<a class="fenetre grande" href="https://race.wmc.paris/"><span class="barre"><i></i><i></i><i></i><small>race.wmc.paris</small></span><span class="ecran"><img src="img/site-race0.webp" alt="" width="1360" height="850" loading="lazy"><img src="img/site-race2.webp" alt="" width="1360" height="850" loading="lazy"><img src="img/site-race3.webp" alt="" width="1360" height="850" loading="lazy"></span><span class="quoi-site"><b>WMC Racing</b>Un tour de circuit en 3D, avec les chronos, les pilotes et les résultats.</span></a>
+<a class="fenetre " href="https://wmc.paris/"><span class="barre"><i></i><i></i><i></i><small>wmc.paris</small></span><span class="ecran"><img src="img/site-wmc0.webp" alt="" width="900" height="563" loading="lazy"><img src="img/site-wmc1.webp" alt="" width="900" height="563" loading="lazy"></span><span class="quoi-site"><b>Wheelers Master Crew</b>Actualités, agenda des sorties et adhésions de l’association.</span></a>
+<a class="fenetre " href="https://stewerwest.github.io/vivavoix-android/"><span class="barre"><i></i><i></i><i></i><small>stewerwest.github.io/vivavoix-android</small></span><span class="ecran"><img src="img/site-vivavoix0.webp" alt="" width="900" height="563" loading="lazy"><img src="img/site-vivavoix1.webp" alt="" width="900" height="563" loading="lazy"></span><span class="quoi-site"><b>Vivavoix</b>Le site de l’application, animé et multilingue.</span></a>
+</div>
+<p class="avant"><b>Réalisations précédentes, 2016 à 2019.</b> Cirque Électrique, Marara Production, Cookies Production, Stan Scoot, Philippe Duroc, Hélène Malherbe.</p>
+</div>
+</section>
 
 <section class="bande info" id="informatique">
 <div class="dans">
-<div class="tete"><h2>Vingt ans d’informatique de terrain</h2><p class="chapeau">Du dépannage au bureau jusqu’à la coordination d’équipes.</p></div>
+<div class="tete"><h2>Support et coordination IT</h2><p class="chapeau">Support utilisateurs, support VIP et pilotage d’équipes de proximité chez de grands comptes.</p></div>
 
-<article class="actuel"><div><p>Depuis juin 2023</p><h3>Giphar</h3></div><div><p class="quoi">Technicien de maintenance informatique, en indépendant</p><p>Support de niveau 1 à 3, à distance et sur site. Suivi quotidien des salles de réunion et de la visioconférence. Rédaction de procédures, dont l’installation de SAP. Création de deux formations à l’intelligence artificielle, pour le marketing et la logistique.</p></div></article>
+<article class="actuel"><div><p>Depuis juin 2023</p><h3>Giphar</h3></div><div><p class="quoi">Technicien indépendant, avec ma société YourProxIT</p><p>Gestion d’un site de 400 personnes. Support de niveau 1 à 3, à distance et sur site. Salles de réunion et visioconférence. Rédaction de procédures, dont l’installation de SAP.</p></div></article>
+
+<article class="gipha"><p class="machine" aria-hidden="true"><b>Gipha</b><span><i>Save</i></span></p><div><h3>Suite Gipha, logiciels internes</h3><p>Une dizaine d’outils Windows avec interface, développés pour Giphar en PowerShell. Ils couvrent la sauvegarde des postes, Teams, Active Directory et la messagerie.</p></div></article>
+
+<div class="defile" aria-hidden="true"><p>Giphar<i></i>Linklaters<i></i>Hermès<i></i>BNP Paribas<i></i>Louis Vuitton<i></i>SNCF<i></i>Valentino<i></i>DLA Piper<i></i>Canal+<i></i>Natixis<i></i></p></div>
 
 <div class="equipes">
-<h3>J’ai coordonné le support de</h3>
+<h3>Équipes coordonnées</h3>
 <article><h4>Linklaters</h4><p>Cabinet d’avocats international. 2019 à 2023.</p><p class="hommes" data-n="4"><b>4</b> techniciens</p><p>Environ 400 utilisateurs à Paris. Deux missions d’une semaine, à Lisbonne et à Amsterdam.</p></article>
 <article><h4>BNP Paribas</h4><p>Montreuil. Mai 2018.</p><p class="hommes" data-n="10"><b>10</b> techniciens</p><p>Environ 5 000 utilisateurs sur 8 sites. Point quotidien et comité de pilotage.</p></article>
 <article><h4>Hermès</h4><p>Par Econocom. Juin 2017 à avril 2018.</p><p class="hommes" data-n="15"><b>15</b> techniciens</p><p>Environ 2 000 utilisateurs sur 4 sites. Procédures, engagements de service, formation des arrivants.</p></article>
 </div>
 
 <div class="deux">
-<div><h3>Le support des directions</h3><p>Des utilisateurs qui n’ont pas le temps d’attendre, avec des délais d’intervention courts.</p>
-<ul class="vip"><li><b>SNCF</b> comité exécutif et flotte mobile</li><li><b>Louis Vuitton</b> showrooms et acheteurs internationaux</li><li><b>Valentino</b> place Vendôme pendant la Fashion Week</li><li><b>DLA Piper</b> support en anglais</li><li><b>Ministère de la Jeunesse et des Sports</b> intervention sous deux heures</li></ul></div>
-<div><h3>Le parcours</h3>
+<div><h3>Support VIP</h3><p>Comités de direction, showrooms et événements, avec des délais d’intervention courts.</p>
+<ul class="vip"><li><b>Louis Vuitton</b> support de proximité VIP, siège et showrooms, acheteurs internationaux</li><li><b>SNCF</b> comité exécutif et flotte mobile</li><li><b>Valentino</b> place Vendôme pendant la Fashion Week</li><li><b>DLA Piper</b> support en anglais</li><li><b>Ministère de la Jeunesse et des Sports</b> intervention sous deux heures</li></ul></div>
+<div><h3>Parcours</h3>
 <ol class="frise" aria-label="Parcours de 2004 à aujourd’hui"></ol></div>
 </div>
 
@@ -68,11 +101,11 @@
 
 <section class="bande asso" id="association">
 <div class="dans">
-<div class="dit"><h2>Président de Wheelers Master Crew</h2>
-<p class="chapeau">J’ai fondé cette association parisienne de gyroroue. Je coordonne ses événements et je dessine son identité visuelle.</p>
+<div class="dit"><h2>Wheelers Master Crew</h2>
+<p class="chapeau">Fondateur et président de cette association parisienne de gyroroue. Organisation des événements, gestion des bénévoles et direction artistique.</p>
 <dl><div><dt>adhérents</dt><dd>100+</dd></div><div><dt>bénévoles environ</dt><dd>18</dd></div><div><dt>saisons depuis 2024</dt><dd>3</dd></div></dl>
 <p class="liens"><a href="https://wmc.paris/">wmc.paris</a><a href="https://race.wmc.paris/">race.wmc.paris</a></p></div>
-<div class="saison"><h3>La saison 2026</h3><ol>
+<div class="saison"><h3>Saison 2026</h3><ol>
 <li><time>28 février</time><b>Grande Évasion 01</b><span>Paris, Chartres, environ 230 km</span></li>
 <li><time>14 mars</time><b>Grande Évasion 02</b><span>Rouen, Deauville</span></li>
 <li><time>8 mai</time><b>Grande Évasion 03</b><span>Auvergne, près de 300 km</span></li>
@@ -85,32 +118,37 @@
 
 <section class="bande relief" id="relief">
 <div class="dans">
-<div class="dit"><h2>L’image en relief</h2>
-<p class="chapeau">Je pratique la stéréoscopie pour des besoins particuliers : filmer, monter et projeter des images qui sortent de l’écran.</p>
-<p>En 2012, j’ai produit la publicité en relief de yoo3d.tv, en lice au festival Dimension 3. J’ai mené le tournage avec 30 participants, réglé le relief de chaque plan, monté le film et préparé la copie numérique pour la salle de cinéma.</p>
-<p>La chaîne yoo3d a réuni environ 70 000 vues. J’ai aussi tourné en relief le Noël des enfants 2011 pour le comité d’entreprise du Club Med.</p></div>
-<figure><svg id="ana" viewBox="0 0 640 520" role="img" aria-label="Scène de Paris en relief rouge et cyan : une gyroroue devant la tour Eiffel"></svg>
-<label for="profondeur">Profondeur <input type="range" id="profondeur" min="0" max="100" value="45"></label><figcaption>À regarder avec des lunettes rouge et cyan.</figcaption></figure>
+<div class="dit"><h2>Stéréoscopie et image 3D</h2>
+<p class="chapeau">Captation, réglage du relief, montage et projection.</p>
+<p><b>Stewerwest.</b> Vidéos de Call of Duty en relief, jouées avec un Kinect.</p>
+<p><b>yoo3d.tv, 2011 à 2012.</b> Production de la publicité en relief du site, en compétition au festival Dimension 3 : tournage avec 30 participants, stéréographie, montage et copie numérique pour le cinéma. Environ 70 000 vues sur la chaîne.</p>
+<p><b>Club Med, 2011.</b> « Le Noël des enfants en 3D », pour le comité d’entreprise.</p></div>
+<figure><div class="nuage"><canvas id="nuage" role="img" aria-label="Nuage de points en relief rouge et cyan, comme vu par un Kinect : un joueur, une gyroroue, puis le mot 3D"></canvas></div>
+<label for="profondeur">Relief <input type="range" id="profondeur" min="0" max="100" value="45"></label><figcaption>En relief avec des lunettes rouge et cyan. Glisser sur l’image pour tourner autour.</figcaption></figure>
 </div>
 </section>
 
 <section class="bande atelier" id="atelier">
 <div class="dans">
-<div class="dit"><h2>Flocage et impression DTF</h2>
-<p class="chapeau">Ma passion côté atelier : passer du dessin au tissu.</p>
-<p>Je crée des visuels pour le crew et pour ses événements. Le motif est imprimé sur un film, puis pressé à chaud sur le textile.</p>
+<div class="dit"><h2>Flocage et DTF</h2>
+<p class="chapeau">Création de visuels et marquage textile.</p>
+<p>Des collections pour l’association et ses événements, du dessin jusqu’au tee-shirt. Le motif est imprimé sur un film, puis pressé à chaud.</p>
 <div class="motifs" role="group" aria-label="Choisir un motif"><button type="button" data-m="sous-sol" aria-pressed="true"><img src="img/sous-sol.webp" alt="La ville en sous-sol" loading="lazy"></button><button type="button" data-m="roue-libre" aria-pressed="false"><img src="img/roue-libre.webp" alt="Roue libre" loading="lazy"></button><button type="button" data-m="crew-en-transit" aria-pressed="false"><img src="img/crew-en-transit.webp" alt="Le crew en transit" loading="lazy"></button><button type="button" data-m="vent-escaut" aria-pressed="false"><img src="img/vent-escaut.webp" alt="Vent de l’Escaut" loading="lazy"></button></div></div>
-<div class="presse" id="presse"><svg viewBox="0 0 600 600" aria-hidden="true"><path fill="#141015" d="M205 40C235 78 365 78 395 40L470 66C520 84 548 120 560 170L590 285L486 318L470 262L474 575Q300 600 126 575L130 262L114 318L10 285L40 170C52 120 80 84 130 66Z"/><path fill="none" stroke="#37303b" stroke-width="5" d="M205 40C235 92 365 92 395 40M130 262C128 215 122 175 112 140M470 262C472 215 478 175 488 140"/></svg><img class="motif" src="img/sous-sol.webp" alt="Tee-shirt noir avec le motif choisi" loading="lazy"><div class="film" aria-hidden="true"><img src="img/sous-sol.webp" alt="" loading="lazy"></div></div>
+<div class="presse" id="presse"><svg viewBox="0 0 600 600" aria-hidden="true"><path fill="#141015" d="M205 40C235 78 365 78 395 40L470 66C520 84 548 120 560 170L590 285L486 318L470 262L474 575Q300 600 126 575L130 262L114 318L10 285L40 170C52 120 80 84 130 66Z"/><path fill="none" stroke="#37303b" stroke-width="5" d="M205 40C235 92 365 92 395 40M130 262C128 215 122 175 112 140M470 262C472 215 478 175 488 140"/></svg><img class="motif" src="img/sous-sol.webp" alt="Tee-shirt noir avec le motif choisi" loading="lazy"><div class="platine" aria-hidden="true"></div><div class="film" aria-hidden="true"><img src="img/sous-sol.webp" alt="" loading="lazy"></div></div>
 </div>
 </section>
 </main>
 
 <footer class="bande fin" id="contact">
-<div class="dans"><h2>Un projet, un poste ?</h2>
-<p class="chapeau">Je suis mobile à Paris et à Bordeaux.</p>
+<div class="dans"><h2>Contact</h2>
+<p class="chapeau">Mobilité Paris et Bordeaux.</p>
 <p class="portes"><!--CONTACT--><a href="cv.pdf" class="plein" id="lien-cv2">CV en PDF</a><a href="https://github.com/stewerwest">GitHub</a><a href="https://wmc.paris/">Wheelers Master Crew</a></p>
 <p class="petit">Ce site n’utilise ni cookie, ni mesure d’audience. L’état des applications est vérifié chaque jour dans les magasins.</p></div>
+<p class="signe" aria-hidden="true">Stewerwest</p>
 </footer>
+<script src="js/gsap/gsap.min.js"></script>
+<script src="js/gsap/ScrollTrigger.min.js"></script>
+<script src="js/nuage.js"></script>
 <script src="js/site.js"></script>
 </body>
 </html>
