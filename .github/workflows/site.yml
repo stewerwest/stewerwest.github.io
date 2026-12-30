@@ -10,7 +10,6 @@ on:
 permissions:
   contents: write
   pages: write
-  id-token: write
 
 concurrency:
   group: site
@@ -19,14 +18,14 @@ concurrency:
 jobs:
   site:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.pages.outputs.page_url }}
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - name: Relever les magasins et refaire la page
         run: python3 outils/maj.py
-      - name: Enregistrer les changements
+      - name: Enregistrer et publier les changements
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -35,18 +34,12 @@ jobs:
           age=$(( ($(date +%s) - $(git log -1 --format=%ct)) / 86400 ))
           if ! git diff --cached --quiet; then
             git commit -m "Mettre à jour l'état des applications"
-            git push
           elif [ "$age" -ge 30 ]; then
             git commit --allow-empty -m "Vérification mensuelle des magasins"
-            git push
+          else
+            echo "Rien de nouveau"
+            exit 0
           fi
-      - name: Préparer les fichiers publics
-        run: |
-          mkdir _site
-          cp -r index.html cv.html cv.pdf css js img polices _site/
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-      - id: pages
-        uses: actions/deploy-pages@v4
+          git push
+          # Un envoi fait par le robot ne relance pas GitHub Pages : il faut le demander.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
