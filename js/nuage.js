@@ -25,23 +25,23 @@ window.creeNuage = (toile, anime) => {
   ];
   const poids = parties.reduce((s, p) => s + p[0], 0);
   const joueur = i => { let k = (i / N) * poids; for (const [p, f] of parties) { if ((k -= p) < 0) return f(); } return parties[0][1](); };
-  const roue = i => {
-    const q = i / N, a = r() * 6.2832;
-    if (q < .5) { const b = r() * 6.2832, R = .56 + .13 * Math.cos(b); return [.15 * Math.sin(b), -.3 + R * Math.sin(a), R * Math.cos(a)]; }
-    if (q < .58) { const R = .3 * Math.sqrt(r()); return [(r() < .5 ? -1 : 1) * .13, -.3 + R * Math.sin(a), R * Math.cos(a)]; }
-    if (q < .9) { const t = r() * Math.PI, y = r(), c = r() < .5 ? -1 : 1; return y < .55 ? [c * .21, -.3 + .76 * Math.sin(t) * (y / .55) ** .5, .66 * Math.cos(t)] : [(r() * 2 - 1) * .21, -.3 + .76 * Math.sin(t), .66 * Math.cos(t)]; }
-    if (q < .96) { const c = r() < .5 ? -1 : 1; return [c * (.22 + r() * .3), -.42 + (r() - .5) * .03, (r() - .5) * .46]; }
-    const t = r() * Math.PI; return [(r() - .5) * .06 + .12 * Math.cos(t), .46 + .13 * Math.sin(t), (r() - .5) * .05];
+  /* Un globe : méridiens, parallèles et poussière d'étoiles autour */
+  const globe = i => {
+    const q = i / N, a = r() * 6.2832, R = .82;
+    if (q < .44) { const m = Math.floor(r() * 12) / 12 * Math.PI; return [R * Math.sin(a) * Math.cos(m), R * Math.cos(a), R * Math.sin(a) * Math.sin(m)]; }
+    if (q < .82) { const l = (Math.floor(r() * 9) - 4) / 5 * 1.35, k = R * Math.cos(l); return [k * Math.cos(a), R * Math.sin(l), k * Math.sin(a)]; }
+    if (q < .93) { const k = 1.04 + r() * .03; return [k * Math.cos(a), .34 * Math.cos(a) + (r() - .5) * .015, k * Math.sin(a)]; }
+    const d = boule(), k = .5 * Math.cbrt(r()); return d.map(v => v * k);
   };
   const mot = (() => {
     const c = document.createElement('canvas'); c.width = 240; c.height = 130;
     const x = c.getContext('2d', { willReadFrequently: true }); x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle';
-    x.font = '900 118px Anybody,"Arial Black",sans-serif'; x.fillText('3D', 120, 70);
+    x.font = '900 118px Archivo,"Arial Black",sans-serif'; x.fillText('3D', 120, 70);
     const d = x.getImageData(0, 0, 240, 130).data, p = [];
     for (let i = 0; i < 240 * 130; i++) if (d[i * 4 + 3] > 128) p.push([i % 240, i / 240 | 0]);
     return () => { const [a, b] = p[r() * p.length | 0] || [0, 0]; return [(a + r() - 120) / 122, (65 - b - r()) / 122 - .1, (r() < .75 ? (r() < .5 ? -1 : 1) : r() * 2 - 1) * .2]; };
   })();
-  const formes = [joueur, roue, mot].map(f => { const t = new Float32Array(T * 3); for (let i = 0; i < N; i++) t.set(f(i), i * 3); return t; });
+  const formes = [joueur, globe, mot].map(f => { const t = new Float32Array(T * 3); for (let i = 0; i < N; i++) t.set(f(i), i * 3); return t; });
   for (let i = N; i < T; i++) { const p = [Math.round((r() * 2 - 1) * 30) / 16, -1.01, Math.round((r() * 2 - 1) * 27) / 16]; for (const f of formes) f.set(p, i * 3); }
   const alea = new Float32Array(T); for (let i = 0; i < T; i++) alea[i] = r();
 

@@ -19,5 +19,8 @@
   "en_ligne": true,
   "url": "https://apps.microsoft.com/detail/9PL1QG3492SG",
   "version": ""
+ },
+ "source:https://raw.githubusercontent.com/stewerwest/vivavoix-android/HEAD/app/build.gradle": {
+  "version": "1.7.1"
  }
 }

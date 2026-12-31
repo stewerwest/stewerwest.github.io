@@ -1,17 +1,101 @@
 {
   "nom": "Vivavoix",
-  "accroche": "Le clavier qui écrit ce que tu dis",
-  "texte": "Une dictée vocale en français qui marche dans toutes les applications. La voix est transformée en texte sur l’appareil, sans connexion, sans compte et sans publicité.",
-  "points": ["Dictée relue et ponctuée", "Traduction de la voix", "Interprète à deux sur téléphone"],
-  "scene": "vivavoix",
-  "couleurs": {"fond": "#ff7354", "encre": "#2b0a04", "fil": "#fff1dc"},
-  "boutiques": [
-    {"type": "microsoft", "nom": "Windows", "id": "9PL1QG3492SG"},
-    {"type": "google", "nom": "Android", "id": "fr.vivavoix.app", "attente": "Bientôt"},
-    {"type": "apple", "nom": "iPhone", "recherche": "Vivavoix", "attente": "Bientôt"}
+  "genre": "Dictée vocale",
+  "accroche": "Le clavier qui écrit ce que vous dites",
+  "texte": "Une dictée vocale en français pour toutes les applications, sans connexion, sans compte et sans publicité.",
+  "icone": "img/vv-icone.webp",
+  "appareil": "portable",
+  "effet": "vague",
+  "rendu": "img/rendu-vivavoix.webp",
+  "fonctions": [
+    {
+      "nom": "Dicter",
+      "texte": "Le texte s’écrit pendant que vous parlez, relu et ponctué.",
+      "ecran": "img/vv-dicter.webp",
+      "fond": "#ff8468",
+      "encre": "#2b0a04"
+    },
+    {
+      "nom": "Un clic",
+      "texte": "Un bouton Parler apparaît dès que vous arrivez dans un texte.",
+      "ecran": "img/vv-clic.webp",
+      "fond": "#54cdd0",
+      "encre": "#04262a"
+    },
+    {
+      "nom": "Traduire",
+      "texte": "Vous parlez français, le texte arrive en anglais, en espagnol ou en allemand.",
+      "ecran": "img/vv-traduire.webp",
+      "fond": "#43276f",
+      "encre": "#ffffff"
+    },
+    {
+      "nom": "Placer",
+      "texte": "La fenêtre d’écoute se déplace, s’étire et retient sa place.",
+      "ecran": "img/vv-fenetre.webp",
+      "fond": "#ffc453",
+      "encre": "#2b1a02"
+    },
+    {
+      "nom": "Relire",
+      "texte": "Dix voix lisent votre texte avant l’envoi.",
+      "ecran": "img/vv-relire.webp",
+      "fond": "#7bd48f",
+      "encre": "#06230f"
+    },
+    {
+      "nom": "Hors ligne",
+      "texte": "Rien ne sort du PC, rien n’est enregistré.",
+      "ecran": "img/vv-horsligne.webp",
+      "fond": "#1f469f",
+      "encre": "#ffffff"
+    },
+    {
+      "nom": "Personnaliser",
+      "texte": "Huit couleurs, en clair, en sombre ou comme Windows.",
+      "ecran": "img/vv-couleurs.webp",
+      "fond": "#eda4ec",
+      "encre": "#2d0a2d"
+    }
   ],
+  "couleurs": {
+    "fond": "#ff8468",
+    "encre": "#2b0a04"
+  },
+  "boutiques": [
+    {
+      "type": "microsoft",
+      "nom": "Windows",
+      "id": "9PL1QG3492SG"
+    },
+    {
+      "type": "google",
+      "nom": "Android",
+      "id": "fr.vivavoix.app",
+      "etape": 3,
+      "attente": "Version {v} en essai",
+      "source": {
+        "url": "https://raw.githubusercontent.com/stewerwest/vivavoix-android/HEAD/app/build.gradle",
+        "motif": "versionName magasin \\? '([\\d.]+)'"
+      }
+    },
+    {
+      "type": "apple",
+      "nom": "iPhone",
+      "recherche": "Vivavoix",
+      "etape": 2,
+      "attente": "En développement"
+    }
+  ],
+  "chantier": "Essais sur Android avant l’envoi à Google Play. Version iPhone en développement.",
   "liens": [
-    {"nom": "Voir le site", "url": "https://stewerwest.github.io/vivavoix-android/"},
-    {"nom": "Code source libre", "url": "https://github.com/stewerwest/vivavoix-android"}
+    {
+      "nom": "Site de Vivavoix",
+      "url": "https://stewerwest.github.io/vivavoix-android/"
+    },
+    {
+      "nom": "Code source",
+      "url": "https://github.com/stewerwest/vivavoix-android"
+    }
   ]
 }

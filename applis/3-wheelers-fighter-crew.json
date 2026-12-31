@@ -1,10 +1,30 @@
 {
   "nom": "Wheelers Fighter Crew",
-  "accroche": "Le jeu de combat du crew",
-  "texte": "Un jeu de combat en 2D, dessiné comme à l’époque des bornes d’arcade. Neuf combattants, sept décors, des coups spéciaux et des furies.",
-  "points": ["Commandes tactiles", "Manette", "Téléphone et Android TV"],
-  "scene": "combat",
-  "couleurs": {"fond": "#3b2370", "encre": "#fff3dc", "fil": "#7df2c9"},
-  "boutiques": [{"type": "manuel", "nom": "Android", "statut": "Bêta privée"}],
+  "genre": "Jeu de combat",
+  "accroche": "Le combat en 2D, comme sur borne d’arcade",
+  "texte": "Un jeu de combat dessiné en pixels : neuf combattants, sept décors, des coups spéciaux et des furies.",
+  "points": [
+    "Commandes tactiles et manette",
+    "Téléphone et Android TV"
+  ],
+  "appareil": "borne",
+  "effet": "tube",
+  "ecrans": [
+    "img/combat.webp"
+  ],
+  "rendu": "img/rendu-wheelers-fighter-crew.webp",
+  "couleurs": {
+    "fond": "#2c1653",
+    "encre": "#fff3dc"
+  },
+  "boutiques": [
+    {
+      "type": "manuel",
+      "nom": "Android",
+      "etape": 3,
+      "statut": "Bêta privée"
+    }
+  ],
+  "chantier": "Bêta privée sur téléphone et sur Android TV.",
   "liens": []
 }
