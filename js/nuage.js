@@ -36,7 +36,7 @@ window.creeNuage = (toile, anime) => {
   const mot = (() => {
     const c = document.createElement('canvas'); c.width = 240; c.height = 130;
     const x = c.getContext('2d', { willReadFrequently: true }); x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle';
-    x.font = '900 118px Archivo,"Arial Black",sans-serif'; x.fillText('3D', 120, 70);
+    x.font = '900 118px Schibsted,"Arial Black",sans-serif'; x.fillText('3D', 120, 70);
     const d = x.getImageData(0, 0, 240, 130).data, p = [];
     for (let i = 0; i < 240 * 130; i++) if (d[i * 4 + 3] > 128) p.push([i % 240, i / 240 | 0]);
     return () => { const [a, b] = p[r() * p.length | 0] || [0, 0]; return [(a + r() - 120) / 122, (65 - b - r()) / 122 - .1, (r() < .75 ? (r() < .5 ? -1 : 1) : r() * 2 - 1) * .2]; };

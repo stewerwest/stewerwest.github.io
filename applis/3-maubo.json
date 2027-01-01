@@ -1,0 +1,41 @@
+{
+  "nom": "Maubo",
+  "genre": "Photo en relief",
+  "accroche": "Vos photos prennent du relief",
+  "texte": "L’IA recrée la vue du second œil à partir d’une photo ordinaire. Un nom en hommage à Maurice Bonnet, pionnier français de la photo lenticulaire.",
+  "icone": "img/maubo-icone.svg",
+  "scene": {
+    "image": "img/scene-maubo",
+    "fond": "#0d141a"
+  },
+  "visuel": "relief",
+  "ecrans": [
+    "img/maubo-0.webp",
+    "img/maubo-1.webp",
+    "img/maubo-2.webp",
+    "img/maubo-3.webp",
+    "img/maubo-4.webp",
+    "img/maubo-5.webp",
+    "img/maubo-6.webp"
+  ],
+  "legende": "Photo du circuit de Trappes. Le relief se voit avec des lunettes rouge et cyan.",
+  "points": [
+    "Relief rouge et cyan, ou vues côte à côte",
+    "Impression lenticulaire avec mire de réglage",
+    "Animation des points de vue"
+  ],
+  "couleurs": {
+    "fond": "#0f8c9c",
+    "encre": "#ffffff"
+  },
+  "boutiques": [
+    {
+      "type": "manuel",
+      "nom": "Windows",
+      "etape": 2,
+      "statut": "Version 4, usage privé"
+    }
+  ],
+  "chantier": "Studio photo et impression lenticulaire en cours de mise au point.",
+  "liens": []
+}

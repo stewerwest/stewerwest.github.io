@@ -1,0 +1,36 @@
+{
+  "nom": "WMC Championship",
+  "genre": "Jeu de course",
+  "accroche": "La course de gyroroue en 3D",
+  "texte": "Un jeu de course développé avec Unity : championnat, course libre, objets à lancer, et Paris pour décor.",
+  "couleurs": {
+    "fond": "#d98a00",
+    "encre": "#221503"
+  },
+  "boutiques": [
+    {
+      "type": "manuel",
+      "nom": "Android",
+      "etape": 2,
+      "statut": "Prototype"
+    }
+  ],
+  "chantier": "Circuit du Louvre en préparation, parties à plusieurs en Wi-Fi à l’essai.",
+  "liens": [],
+  "scene": {
+    "image": "img/scene-rush",
+    "fond": "#100e14"
+  },
+  "visuel": "images",
+  "ecrans": [
+    "img/rush-pilote.webp",
+    "img/rush-louvre.webp",
+    "img/rush-tuileries.webp"
+  ],
+  "legende": "Écran d’accueil et circuit du Louvre, en développement",
+  "points": [
+    "Huit pilotes par course",
+    "Championnat en quatre manches",
+    "Parties en Wi-Fi à l’essai"
+  ]
+}

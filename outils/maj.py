@@ -124,6 +124,15 @@ def suivi(b, etats):
     return b.get("etape", 2), texte.replace("{v}", v) if v else re.sub(r"Version \{v\} en (.)", lambda m: "En " + m[1], texte), None, None
 
 
+def etat_court(b, etats):
+    n, texte, _, _ = suivi(b, etats)
+    return n, "En ligne" if n == 4 else texte
+
+
+def crans(n):
+    return "".join(f'<i class="{"fait" if i < n or n == 4 else "ici" if i == n else ""}"></i>' for i in range(1, 5))
+
+
 def boutique(b, etats):
     n, texte, url, date = suivi(b, etats)
     if url:
@@ -132,12 +141,27 @@ def boutique(b, etats):
     return f'<li><div><b>{e(b["nom"])}</b><span>{e(texte)}</span></div></li>'
 
 
-def raccourci(a, etats):
-    """La ligne de l'appli sous le nom, à l'accueil."""
-    suivis = [(b["nom"], *suivi(b, etats)) for b in a["boutiques"]]
-    en_ligne = [s[0] for s in suivis if s[1] == 4]
-    etat = "En ligne sur " + " et ".join(en_ligne) if en_ligne else suivis[0][2]
-    return f'<li><a href="#{ident(a)}"><b>{e(a["nom"])}</b><span class="{"oui" if en_ligne else "non"}">{e(etat)}</span></a></li>'
+def scene(a, etats, i):
+    """L'appli en plein écran, à l'accueil."""
+    s, etages, magasin = a["scene"], "", ""
+    for b in a["boutiques"]:
+        n, court = etat_court(b, etats)
+        etages += f'<li class="n{n}"><b>{e(b["nom"])}</b><span class="crans" aria-hidden="true">{crans(n)}</span><span>{e(court)}</span></li>'
+        url = suivi(b, etats)[2]
+        if url and not magasin:
+            magasin = f'<a class="bouton second" href="{e(url)}">{e({"microsoft": "Microsoft Store", "google": "Google Play", "apple": "App Store"}[b["type"]])}</a>'
+    return f"""<article class="vue{'' if i else ' ici'}" id="scene-{ident(a)}" style="--fond:{e(s['fond'])}" aria-label="{e(a['nom'])}">
+<div class="image"><picture><source media="(max-width:759px)" srcset="{e(s['image'])}-m.webp"><img src="{e(s['image'])}.webp" alt="" width="1920" height="1080"{' loading="lazy"' if i else ' fetchpriority="high"'}></picture></div>
+<div class="mot"><p class="genre">{e(a['genre'])}</p><h2>{e(a['nom'])}</h2><p class="accroche">{e(a['accroche'])}</p>
+<ul class="etats">{etages}</ul>
+<p class="boutons"><a class="bouton" href="#{ident(a)}">Découvrir</a>{magasin}</p></div></article>"""
+
+
+def rail(a, etats, i):
+    """Le sélecteur sous la scène."""
+    etapes = [etat_court(b, etats) for b in a["boutiques"]]
+    n = max(x[0] for x in etapes)
+    return f'<li><button type="button" aria-label="{e(a["nom"])}"{" aria-current=true" if not i else ""}><i class="jauge"><i></i></i><b>{e(a["nom"])}</b><span class="n{n}">{"En ligne" if n == 4 else ETAPES[n - 1]}</span></button></li>'
 
 
 def avancement(a, etats):
@@ -147,34 +171,47 @@ def avancement(a, etats):
         n, texte, url, date = suivi(b, etats)
         if date:
             texte = f"Mise à jour le {date_fr(date)}"
-        crans = "".join(f'<i class="{"fait" if i < n or n == 4 else "ici" if i == n else ""}"></i>' for i in range(1, 5))
-        pistes += f'<li class="n{n}"><b>{e(b["nom"])}</b><span class="crans" role="img" aria-label="{ETAPES[n - 1]}, étape {n} sur 4">{crans}</span><span class="ou"><strong>{ETAPES[n - 1]}</strong>{"" if simple(texte).endswith(simple(ETAPES[n - 1])) else f"<small>{e(texte)}</small>"}</span></li>'
-    return f'''<article class="projet" style="--app:{e(a["couleurs"]["fond"])}"><div class="qui"><h3><a href="#{ident(a)}">{e(a["nom"])}</a></h3><p>{e(a.get("genre", ""))}</p></div>
+        pistes += f'<li class="n{n}"><b>{e(b["nom"])}</b><span class="crans" role="img" aria-label="{ETAPES[n - 1]}, étape {n} sur 4">{crans(n)}</span><span class="ou"><strong>{ETAPES[n - 1]}</strong>{"" if simple(texte).endswith(simple(ETAPES[n - 1])) else f"<small>{e(texte)}</small>"}</span></li>'
+    return f'''<article class="projet"><div class="qui"><h3><a href="#{ident(a)}">{e(a["nom"])}</a></h3><p>{e(a.get("genre", ""))}</p></div>
 <ul class="pistes">{pistes}</ul>
 <p class="chantier">{e(a.get("chantier", ""))}</p></article>'''
 
 
+def panneau(a):
+    """Le grand visuel de l'appli."""
+    fonctions, ecrans, genre = a.get("fonctions", []), a.get("ecrans", []), a["visuel"]
+    img = lambda s, t="": f'<img src="{e(s)}" alt="{e(t)}" loading="lazy" decoding="async">'
+    if genre == "ecrans":
+        dedans = "".join(img(f["ecran"], f'{a["nom"]}, {f["nom"]} : {f["texte"]}') for f in fonctions)
+    elif genre == "relief":
+        dedans = img(ecrans[len(ecrans) // 2], "La photo d’origine") + f'<canvas width="1280" height="720" data-vues="{e(json.dumps(ecrans))}" role="img" aria-label="La même photo, en relief rouge et cyan"></canvas><span class="coupe" aria-hidden="true"></span>'
+    elif genre == "duel":
+        dedans = "".join(f"<div>{img(s, a['nom'] + ', en combat')}</div>" for s in ecrans)
+    elif genre == "telephones":
+        dedans = "".join(f'<div class="tel">{img(s, a["nom"] + ", écran de l’application")}</div>' for s in ecrans)
+    else:
+        dedans = "".join(img(s, a["nom"] + ", image du jeu") for s in ecrans)
+    return f'<div class="panneau {genre}" style="--fond:{e(a["scene"]["fond"])}">{dedans}</div>'
+
+
 def section(a, etats, i):
-    c, fonctions = a["couleurs"], a.get("fonctions", [])
-    donnees = {"nom": a["nom"], "fond": c["fond"], "appareil": a.get("appareil", "telephone"), "effet": a.get("effet", "glisse"),
-               "ecrans": [f["ecran"] for f in fonctions] or a.get("ecrans") or ([a["image"]] if a.get("image") else []),
-               "tons": [[f["fond"], f["encre"]] for f in fonctions]}
-    rendu = a.get("rendu") or a.get("image") or (donnees["ecrans"] or [None])[0]
-    image = f'<img src="{e(rendu)}" alt="{e(a["nom"])}, à l’écran" loading="lazy">' if rendu and (RACINE / rendu).exists() else ""
+    fonctions = a.get("fonctions", [])
     icone = f'<img class="icone" src="{e(a["icone"])}" alt="" width="56" height="56">' if a.get("icone") else ""
+    sous = f'<figcaption>{e(a["legende"])}</figcaption>' if a.get("legende") else ""
+    if a["visuel"] == "relief":
+        sous = f'<div class="reglage"><label for="coupe">Photo</label><input type="range" id="coupe" min="0" max="100" value="50" aria-label="Partage entre la photo et le relief"><span>Relief</span></div>' + sous
     if fonctions:
-        detail = '<ul class="fonctions">' + "".join(f'<li{" class=ici" if not k else ""}><button type="button">{e(f["nom"])}</button><span>{e(f["texte"])}</span></li>' for k, f in enumerate(fonctions)) + "</ul>"
+        sous = '<ul class="fonctions">' + "".join(f'<li><button type="button" aria-pressed="{"false" if k else "true"}">{e(f["nom"])}</button></li>' for k, f in enumerate(fonctions)) + "</ul>" + sous
+        detail = '<ul class="points dire">' + "".join(f"<li{' class=ici' if not k else ''}><b>{e(f['nom'])}</b> {e(f['texte'])}</li>" for k, f in enumerate(fonctions)) + "</ul>"
     else:
         detail = '<ul class="points">' + "".join(f"<li>{e(p)}</li>" for p in a.get("points", [])) + "</ul>"
     liens = "".join(f'<a href="{e(l["url"])}">{e(l["nom"])}</a>' for l in a.get("liens", []))
-    legende = f'<p class="legende">{e(a["legende"])}</p>' if a.get("legende") else ""
-    return f"""<article class="appli {'pair' if i % 2 else ''}" id="{ident(a)}" data-appli="{e(json.dumps(donnees, ensure_ascii=False))}" style="--fond:{e(c['fond'])};--encre:{e(c['encre'])};--n:{len(a['nom'])};--durees:{max(1, len(fonctions))}">
-<h2 class="geant">{e(a['nom'])}</h2>
-<div class="fiche"><div class="dit"><p class="accroche">{icone}{e(a['accroche'])}</p><p class="texte">{e(a['texte'])}</p>
-{detail}
-<ul class="boutiques">{''.join(boutique(b, etats) for b in a['boutiques'])}</ul>
-{f'<p class="liens">{liens}</p>' if liens else ''}</div>
-<figure class="rendu">{image}</figure>{legende}</div></article>"""
+    return f"""<article class="appli" id="{ident(a)}"><div class="dans">
+<figure>{panneau(a)}{sous}</figure>
+<div class="fiche"><div class="titre">{icone}<div><h2>{e(a['nom'])}</h2><p class="accroche">{e(a['accroche'])}</p></div></div>
+<div class="corps"><p>{e(a['texte'])}</p>{detail}</div>
+<div class="ou-trouver"><ul class="boutiques">{''.join(boutique(b, etats) for b in a['boutiques'])}</ul>{f'<p class="liens">{liens}</p>' if liens else ''}</div></div>
+</div></article>"""
 
 
 def principal():
@@ -186,7 +223,8 @@ def principal():
         ETATS.write_text(json.dumps(etats, ensure_ascii=False, indent=1, sort_keys=True) + "\n", "utf-8")
     page = (RACINE / "modele" / "page.html").read_text("utf-8")
     for marque, morceaux in {
-        "<!--LISTE-->": [raccourci(a, etats) for a in applis],
+        "<!--SCENES-->": [scene(a, etats, i) for i, a in enumerate(applis)],
+        "<!--RAIL-->": [rail(a, etats, i) for i, a in enumerate(applis)],
         "<!--AVANCEMENT-->": [avancement(a, etats) for a in applis],
         "<!--APPLIS-->": [section(a, etats, i) for i, a in enumerate(applis)],
     }.items():

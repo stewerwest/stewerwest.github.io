@@ -9,29 +9,28 @@
 <meta property="og:title" content="Younès Dakiche, applications">
 <meta property="og:description" content="Applications, jeux, sites web et expertise IA, avec l’état d’avancement de chaque projet.">
 <meta property="og:image" content="https://stewerwest.github.io/img/apercu.jpg">
-<meta name="theme-color" content="#e4e8ec">
+<meta name="theme-color" content="#14111a">
 <link rel="icon" href="img/icone.svg">
-<link rel="preload" href="polices/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="polices/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
-<script>{let a=null,q=location.search;try{a=localStorage.getItem("animations")}catch{}if(a==="oui"||(a!=="non"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)){const c=document.documentElement.classList;c.add("anime");if(window.WebGLRenderingContext)c.add("trois")}}</script>
+<script>{let a=null;try{a=localStorage.getItem("animations")}catch(e){}const d=document.documentElement;if(a!=="non"){d.classList.add("anime");if(a!=="oui"&&matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("doux")}}</script>
 </head>
 <body class="accueil">
-<header class="barre"><a class="marque" href="#haut">Younès Dakiche</a><nav aria-label="Les deux côtés du site"><a href="#haut" aria-current="page">Applications</a><a href="parcours.html">Parcours</a></nav><a class="ecrire" href="mailto:yourproxit@gmail.com">Contact</a></header>
-<canvas id="trois" aria-hidden="true"></canvas>
+<header class="barre" id="haut"><a class="marque" href="#haut">Younès Dakiche</a><nav aria-label="Le site"><a href="#haut" aria-current="page">Applications</a><a href="parcours.html">Parcours</a><a class="ecrire" href="mailto:yourproxit@gmail.com">Contact</a></nav></header>
 
 <main>
-<section class="heros" id="haut">
-<h1><span>Younès</span> <span>Dakiche</span></h1>
-<p class="role">Applications, jeux et sites web, de la conception à la mise en ligne.</p>
-<figure class="rendu"><img src="img/rendu-accueil.webp" alt="Un ordinateur, des téléphones et une borne d’arcade affichent les applications" width="1535" height="569"></figure>
-<ul class="liste">
-<!--LISTE-->
-</ul>
+<section class="scene" aria-label="Les applications">
+<h1>Applications, jeux et sites web, de la conception à la mise en ligne.</h1>
+<div class="vues">
+<!--SCENES-->
+</div>
+<div class="rail"><ol>
+<!--RAIL-->
+</ol><button type="button" class="pause" aria-label="Arrêter le défilement"></button></div>
 </section>
 
 <section class="plein avancement" id="avancement"><div class="dans">
-<div class="tete"><h2>Avancement des projets</h2><p>L’état des magasins est vérifié chaque jour.</p></div>
-<ol class="legende-crans" aria-hidden="true"><li>Conception</li><li>Développement</li><li>Essais</li><li>En ligne</li></ol>
+<div class="tete"><h2>Avancement des projets</h2><p>Les magasins sont vérifiés chaque jour, la page se met à jour seule.</p></div>
 <div class="projets">
 <!--AVANCEMENT-->
 </div>
@@ -39,7 +38,7 @@
 
 <!--APPLIS-->
 
-<section class="plein ia" id="ia"><div class="dans">
+<section class="plein ia nuit" id="ia"><div class="dans">
 <div class="tete"><h2>Expertise IA</h2><p>Orchestration d’agents Claude et Codex, du cahier des charges à la mise en production.</p></div>
 <div class="ia-corps">
 <figure class="reseau"><svg viewBox="0 0 640 460" role="img" aria-label="Quatre agents, Claude et Codex sur Mac et sur PC, reliés à une décision humaine"></svg></figure>
@@ -73,7 +72,6 @@
 </div></footer>
 <script src="js/gsap/gsap.min.js"></script>
 <script src="js/gsap/ScrollTrigger.min.js"></script>
-<script src="js/trois.js"></script>
 <script src="js/site.js"></script>
 </body>
 </html>

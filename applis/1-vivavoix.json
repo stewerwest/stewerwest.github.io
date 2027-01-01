@@ -2,11 +2,8 @@
   "nom": "Vivavoix",
   "genre": "Dictée vocale",
   "accroche": "Le clavier qui écrit ce que vous dites",
-  "texte": "Une dictée vocale en français pour toutes les applications, sans connexion, sans compte et sans publicité.",
+  "texte": "Une dictée vocale en français pour toutes les applications. Sans connexion, sans compte, sans publicité.",
   "icone": "img/vv-icone.webp",
-  "appareil": "portable",
-  "effet": "vague",
-  "rendu": "img/rendu-vivavoix.webp",
   "fonctions": [
     {
       "nom": "Dicter",
@@ -97,5 +94,10 @@
       "nom": "Code source",
       "url": "https://github.com/stewerwest/vivavoix-android"
     }
-  ]
+  ],
+  "scene": {
+    "image": "img/scene-vivavoix",
+    "fond": "#14111a"
+  },
+  "visuel": "ecrans"
 }

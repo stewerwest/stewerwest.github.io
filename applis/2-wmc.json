@@ -10,13 +10,6 @@
     "Chronos des courses"
   ],
   "icone": "img/wmc-icone.webp",
-  "appareil": "telephone",
-  "rendu": "img/rendu-wmc.webp",
-  "ecrans": [
-    "img/wmc-actu.webp",
-    "img/wmc-rouler.webp",
-    "img/wmc-vehicules.webp"
-  ],
   "legende": "Écrans de la version en préparation",
   "couleurs": {
     "fond": "#c4152c",
@@ -42,5 +35,15 @@
       "nom": "Site de l’association",
       "url": "https://wmc.paris/"
     }
+  ],
+  "scene": {
+    "image": "img/scene-wmc",
+    "fond": "#26060d"
+  },
+  "visuel": "telephones",
+  "ecrans": [
+    "img/wmc-actu.webp",
+    "img/wmc-rouler.webp",
+    "img/wmc-vehicules.webp"
   ]
 }

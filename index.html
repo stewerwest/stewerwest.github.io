@@ -9,78 +9,107 @@
 <meta property="og:title" content="Younès Dakiche, applications">
 <meta property="og:description" content="Applications, jeux, sites web et expertise IA, avec l’état d’avancement de chaque projet.">
 <meta property="og:image" content="https://stewerwest.github.io/img/apercu.jpg">
-<meta name="theme-color" content="#e4e8ec">
+<meta name="theme-color" content="#14111a">
 <link rel="icon" href="img/icone.svg">
-<link rel="preload" href="polices/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="polices/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
-<script>{let a=null,q=location.search;try{a=localStorage.getItem("animations")}catch{}if(a==="oui"||(a!=="non"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)){const c=document.documentElement.classList;c.add("anime");if(window.WebGLRenderingContext)c.add("trois")}}</script>
+<script>{let a=null;try{a=localStorage.getItem("animations")}catch(e){}const d=document.documentElement;if(a!=="non"){d.classList.add("anime");if(a!=="oui"&&matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("doux")}}</script>
 </head>
 <body class="accueil">
-<header class="barre"><a class="marque" href="#haut">Younès Dakiche</a><nav aria-label="Les deux côtés du site"><a href="#haut" aria-current="page">Applications</a><a href="parcours.html">Parcours</a></nav><a class="ecrire" href="mailto:yourproxit@gmail.com">Contact</a></header>
-<canvas id="trois" aria-hidden="true"></canvas>
+<header class="barre" id="haut"><a class="marque" href="#haut">Younès Dakiche</a><nav aria-label="Le site"><a href="#haut" aria-current="page">Applications</a><a href="parcours.html">Parcours</a><a class="ecrire" href="mailto:yourproxit@gmail.com">Contact</a></nav></header>
 
 <main>
-<section class="heros" id="haut">
-<h1><span>Younès</span> <span>Dakiche</span></h1>
-<p class="role">Applications, jeux et sites web, de la conception à la mise en ligne.</p>
-<figure class="rendu"><img src="img/rendu-accueil.webp" alt="Un ordinateur, des téléphones et une borne d’arcade affichent les applications" width="1535" height="569"></figure>
-<ul class="liste">
-<li><a href="#vivavoix"><b>Vivavoix</b><span class="oui">En ligne sur Windows</span></a></li>
-<li><a href="#wmc"><b>WMC</b><span class="oui">En ligne sur Android</span></a></li>
-<li><a href="#wheelers-fighter-crew"><b>Wheelers Fighter Crew</b><span class="non">Bêta privée</span></a></li>
-<li><a href="#wmc-championship"><b>WMC Championship</b><span class="non">Prototype</span></a></li>
-</ul>
+<section class="scene" aria-label="Les applications">
+<h1>Applications, jeux et sites web, de la conception à la mise en ligne.</h1>
+<div class="vues">
+<article class="vue ici" id="scene-vivavoix" style="--fond:#14111a" aria-label="Vivavoix">
+<div class="image"><picture><source media="(max-width:759px)" srcset="img/scene-vivavoix-m.webp"><img src="img/scene-vivavoix.webp" alt="" width="1920" height="1080" fetchpriority="high"></picture></div>
+<div class="mot"><p class="genre">Dictée vocale</p><h2>Vivavoix</h2><p class="accroche">Le clavier qui écrit ce que vous dites</p>
+<ul class="etats"><li class="n4"><b>Windows</b><span class="crans" aria-hidden="true"><i class="fait"></i><i class="fait"></i><i class="fait"></i><i class="fait"></i></span><span>En ligne</span></li><li class="n3"><b>Android</b><span class="crans" aria-hidden="true"><i class="fait"></i><i class="fait"></i><i class="ici"></i><i class=""></i></span><span>Version 1.7.1 en essai</span></li><li class="n2"><b>iPhone</b><span class="crans" aria-hidden="true"><i class="fait"></i><i class="ici"></i><i class=""></i><i class=""></i></span><span>En développement</span></li></ul>
+<p class="boutons"><a class="bouton" href="#vivavoix">Découvrir</a><a class="bouton second" href="https://apps.microsoft.com/detail/9PL1QG3492SG">Microsoft Store</a></p></div></article>
+<article class="vue" id="scene-wmc" style="--fond:#26060d" aria-label="WMC">
+<div class="image"><picture><source media="(max-width:759px)" srcset="img/scene-wmc-m.webp"><img src="img/scene-wmc.webp" alt="" width="1920" height="1080" loading="lazy"></picture></div>
+<div class="mot"><p class="genre">Application associative</p><h2>WMC</h2><p class="accroche">L’application des Wheelers Master Crew</p>
+<ul class="etats"><li class="n4"><b>Android</b><span class="crans" aria-hidden="true"><i class="fait"></i><i class="fait"></i><i class="fait"></i><i class="fait"></i></span><span>En ligne</span></li><li class="n3"><b>iPhone</b><span class="crans" aria-hidden="true"><i class="fait"></i><i class="fait"></i><i class="ici"></i><i class=""></i></span><span>En test, TestFlight</span></li></ul>
+<p class="boutons"><a class="bouton" href="#wmc">Découvrir</a><a class="bouton second" href="https://play.google.com/store/apps/details?id=paris.wmc.app">Google Play</a></p></div></article>
+<article class="vue" id="scene-maubo" style="--fond:#0d141a" aria-label="Maubo">
+<div class="image"><picture><source media="(max-width:759px)" srcset="img/scene-maubo-m.webp"><img src="img/scene-maubo.webp" alt="" width="1920" height="1080" loading="lazy"></picture></div>
+<div class="mot"><p class="genre">Photo en relief</p><h2>Maubo</h2><p class="accroche">Vos photos prennent du relief</p>
+<ul class="etats"><li class="n2"><b>Windows</b><span class="crans" aria-hidden="true"><i class="fait"></i><i class="ici"></i><i class=""></i><i class=""></i></span><span>Version 4, usage privé</span></li></ul>
+<p class="boutons"><a class="bouton" href="#maubo">Découvrir</a></p></div></article>
+<article class="vue" id="scene-wheelers-fighter-crew" style="--fond:#1a0904" aria-label="Wheelers Fighter Crew">
+<div class="image"><picture><source media="(max-width:759px)" srcset="img/scene-wfc-m.webp"><img src="img/scene-wfc.webp" alt="" width="1920" height="1080" loading="lazy"></picture></div>
+<div class="mot"><p class="genre">Jeu de combat</p><h2>Wheelers Fighter Crew</h2><p class="accroche">Le combat en 2D, comme sur borne d’arcade</p>
+<ul class="etats"><li class="n3"><b>Android</b><span class="crans" aria-hidden="true"><i class="fait"></i><i class="fait"></i><i class="ici"></i><i class=""></i></span><span>Bêta privée</span></li></ul>
+<p class="boutons"><a class="bouton" href="#wheelers-fighter-crew">Découvrir</a></p></div></article>
+<article class="vue" id="scene-wmc-championship" style="--fond:#100e14" aria-label="WMC Championship">
+<div class="image"><picture><source media="(max-width:759px)" srcset="img/scene-rush-m.webp"><img src="img/scene-rush.webp" alt="" width="1920" height="1080" loading="lazy"></picture></div>
+<div class="mot"><p class="genre">Jeu de course</p><h2>WMC Championship</h2><p class="accroche">La course de gyroroue en 3D</p>
+<ul class="etats"><li class="n2"><b>Android</b><span class="crans" aria-hidden="true"><i class="fait"></i><i class="ici"></i><i class=""></i><i class=""></i></span><span>Prototype</span></li></ul>
+<p class="boutons"><a class="bouton" href="#wmc-championship">Découvrir</a></p></div></article>
+</div>
+<div class="rail"><ol>
+<li><button type="button" aria-label="Vivavoix" aria-current=true><i class="jauge"><i></i></i><b>Vivavoix</b><span class="n4">En ligne</span></button></li>
+<li><button type="button" aria-label="WMC"><i class="jauge"><i></i></i><b>WMC</b><span class="n4">En ligne</span></button></li>
+<li><button type="button" aria-label="Maubo"><i class="jauge"><i></i></i><b>Maubo</b><span class="n2">Développement</span></button></li>
+<li><button type="button" aria-label="Wheelers Fighter Crew"><i class="jauge"><i></i></i><b>Wheelers Fighter Crew</b><span class="n3">Essais</span></button></li>
+<li><button type="button" aria-label="WMC Championship"><i class="jauge"><i></i></i><b>WMC Championship</b><span class="n2">Développement</span></button></li>
+</ol><button type="button" class="pause" aria-label="Arrêter le défilement"></button></div>
 </section>
 
 <section class="plein avancement" id="avancement"><div class="dans">
-<div class="tete"><h2>Avancement des projets</h2><p>L’état des magasins est vérifié chaque jour.</p></div>
-<ol class="legende-crans" aria-hidden="true"><li>Conception</li><li>Développement</li><li>Essais</li><li>En ligne</li></ol>
+<div class="tete"><h2>Avancement des projets</h2><p>Les magasins sont vérifiés chaque jour, la page se met à jour seule.</p></div>
 <div class="projets">
-<article class="projet" style="--app:#ff8468"><div class="qui"><h3><a href="#vivavoix">Vivavoix</a></h3><p>Dictée vocale</p></div>
+<article class="projet"><div class="qui"><h3><a href="#vivavoix">Vivavoix</a></h3><p>Dictée vocale</p></div>
 <ul class="pistes"><li class="n4"><b>Windows</b><span class="crans" role="img" aria-label="En ligne, étape 4 sur 4"><i class="fait"></i><i class="fait"></i><i class="fait"></i><i class="fait"></i></span><span class="ou"><strong>En ligne</strong><small>Mise à jour le 30 décembre 2026</small></span></li><li class="n3"><b>Android</b><span class="crans" role="img" aria-label="Essais, étape 3 sur 4"><i class="fait"></i><i class="fait"></i><i class="ici"></i><i class=""></i></span><span class="ou"><strong>Essais</strong><small>Version 1.7.1 en essai</small></span></li><li class="n2"><b>iPhone</b><span class="crans" role="img" aria-label="Développement, étape 2 sur 4"><i class="fait"></i><i class="ici"></i><i class=""></i><i class=""></i></span><span class="ou"><strong>Développement</strong></span></li></ul>
 <p class="chantier">Essais sur Android avant l’envoi à Google Play. Version iPhone en développement.</p></article>
-<article class="projet" style="--app:#c4152c"><div class="qui"><h3><a href="#wmc">WMC</a></h3><p>Application associative</p></div>
+<article class="projet"><div class="qui"><h3><a href="#wmc">WMC</a></h3><p>Application associative</p></div>
 <ul class="pistes"><li class="n4"><b>Android</b><span class="crans" role="img" aria-label="En ligne, étape 4 sur 4"><i class="fait"></i><i class="fait"></i><i class="fait"></i><i class="fait"></i></span><span class="ou"><strong>En ligne</strong><small>Version 1.26.5</small></span></li><li class="n3"><b>iPhone</b><span class="crans" role="img" aria-label="Essais, étape 3 sur 4"><i class="fait"></i><i class="fait"></i><i class="ici"></i><i class=""></i></span><span class="ou"><strong>Essais</strong><small>En test, TestFlight</small></span></li></ul>
 <p class="chantier">Prochaine version : réglages de la roue, alarmes, chrono et carnet des sorties.</p></article>
-<article class="projet" style="--app:#2c1653"><div class="qui"><h3><a href="#wheelers-fighter-crew">Wheelers Fighter Crew</a></h3><p>Jeu de combat</p></div>
+<article class="projet"><div class="qui"><h3><a href="#maubo">Maubo</a></h3><p>Photo en relief</p></div>
+<ul class="pistes"><li class="n2"><b>Windows</b><span class="crans" role="img" aria-label="Développement, étape 2 sur 4"><i class="fait"></i><i class="ici"></i><i class=""></i><i class=""></i></span><span class="ou"><strong>Développement</strong><small>Version 4, usage privé</small></span></li></ul>
+<p class="chantier">Studio photo et impression lenticulaire en cours de mise au point.</p></article>
+<article class="projet"><div class="qui"><h3><a href="#wheelers-fighter-crew">Wheelers Fighter Crew</a></h3><p>Jeu de combat</p></div>
 <ul class="pistes"><li class="n3"><b>Android</b><span class="crans" role="img" aria-label="Essais, étape 3 sur 4"><i class="fait"></i><i class="fait"></i><i class="ici"></i><i class=""></i></span><span class="ou"><strong>Essais</strong><small>Bêta privée</small></span></li></ul>
-<p class="chantier">Bêta privée sur téléphone et sur Android TV.</p></article>
-<article class="projet" style="--app:#ffd23f"><div class="qui"><h3><a href="#wmc-championship">WMC Championship</a></h3><p>Jeu de course</p></div>
+<p class="chantier">Version 0.9, avec le moteur Godot, en bêta privée sur téléphone et sur Android TV.</p></article>
+<article class="projet"><div class="qui"><h3><a href="#wmc-championship">WMC Championship</a></h3><p>Jeu de course</p></div>
 <ul class="pistes"><li class="n2"><b>Android</b><span class="crans" role="img" aria-label="Développement, étape 2 sur 4"><i class="fait"></i><i class="ici"></i><i class=""></i><i class=""></i></span><span class="ou"><strong>Développement</strong><small>Prototype</small></span></li></ul>
-<p class="chantier">Essais des parties à plusieurs en Wi-Fi.</p></article>
+<p class="chantier">Circuit du Louvre en préparation, parties à plusieurs en Wi-Fi à l’essai.</p></article>
 </div>
 </div></section>
 
-<article class="appli " id="vivavoix" data-appli="{&quot;nom&quot;: &quot;Vivavoix&quot;, &quot;fond&quot;: &quot;#ff8468&quot;, &quot;appareil&quot;: &quot;portable&quot;, &quot;effet&quot;: &quot;vague&quot;, &quot;ecrans&quot;: [&quot;img/vv-dicter.webp&quot;, &quot;img/vv-clic.webp&quot;, &quot;img/vv-traduire.webp&quot;, &quot;img/vv-fenetre.webp&quot;, &quot;img/vv-relire.webp&quot;, &quot;img/vv-horsligne.webp&quot;, &quot;img/vv-couleurs.webp&quot;], &quot;tons&quot;: [[&quot;#ff8468&quot;, &quot;#2b0a04&quot;], [&quot;#54cdd0&quot;, &quot;#04262a&quot;], [&quot;#43276f&quot;, &quot;#ffffff&quot;], [&quot;#ffc453&quot;, &quot;#2b1a02&quot;], [&quot;#7bd48f&quot;, &quot;#06230f&quot;], [&quot;#1f469f&quot;, &quot;#ffffff&quot;], [&quot;#eda4ec&quot;, &quot;#2d0a2d&quot;]]}" style="--fond:#ff8468;--encre:#2b0a04;--n:8;--durees:7">
-<h2 class="geant">Vivavoix</h2>
-<div class="fiche"><div class="dit"><p class="accroche"><img class="icone" src="img/vv-icone.webp" alt="" width="56" height="56">Le clavier qui écrit ce que vous dites</p><p class="texte">Une dictée vocale en français pour toutes les applications, sans connexion, sans compte et sans publicité.</p>
-<ul class="fonctions"><li class=ici><button type="button">Dicter</button><span>Le texte s’écrit pendant que vous parlez, relu et ponctué.</span></li><li><button type="button">Un clic</button><span>Un bouton Parler apparaît dès que vous arrivez dans un texte.</span></li><li><button type="button">Traduire</button><span>Vous parlez français, le texte arrive en anglais, en espagnol ou en allemand.</span></li><li><button type="button">Placer</button><span>La fenêtre d’écoute se déplace, s’étire et retient sa place.</span></li><li><button type="button">Relire</button><span>Dix voix lisent votre texte avant l’envoi.</span></li><li><button type="button">Hors ligne</button><span>Rien ne sort du PC, rien n’est enregistré.</span></li><li><button type="button">Personnaliser</button><span>Huit couleurs, en clair, en sombre ou comme Windows.</span></li></ul>
-<ul class="boutiques"><li><a href="https://apps.microsoft.com/detail/9PL1QG3492SG"><b>Windows</b><span>En ligne, 30 décembre 2026</span></a></li><li><div><b>Android</b><span>Version 1.7.1 en essai</span></div></li><li><div><b>iPhone</b><span>En développement</span></div></li></ul>
-<p class="liens"><a href="https://stewerwest.github.io/vivavoix-android/">Site de Vivavoix</a><a href="https://github.com/stewerwest/vivavoix-android">Code source</a></p></div>
-<figure class="rendu"><img src="img/rendu-vivavoix.webp" alt="Vivavoix, à l’écran" loading="lazy"></figure></div></article>
-<article class="appli pair" id="wmc" data-appli="{&quot;nom&quot;: &quot;WMC&quot;, &quot;fond&quot;: &quot;#c4152c&quot;, &quot;appareil&quot;: &quot;telephone&quot;, &quot;effet&quot;: &quot;glisse&quot;, &quot;ecrans&quot;: [&quot;img/wmc-actu.webp&quot;, &quot;img/wmc-rouler.webp&quot;, &quot;img/wmc-vehicules.webp&quot;], &quot;tons&quot;: []}" style="--fond:#c4152c;--encre:#ffffff;--n:3;--durees:1">
-<h2 class="geant">WMC</h2>
-<div class="fiche"><div class="dit"><p class="accroche"><img class="icone" src="img/wmc-icone.webp" alt="" width="56" height="56">L’application des Wheelers Master Crew</p><p class="texte">Tout ce qu’il faut pour rouler ensemble en gyroroue, à Paris et au-delà : préparer la sortie, suivre le groupe, recharger, garder la trace.</p>
-<ul class="points"><li>Agenda et carnet des sorties</li><li>45 221 points de recharge 230 V en France</li><li>Position du groupe en direct</li><li>Chronos des courses</li></ul>
-<ul class="boutiques"><li><a href="https://play.google.com/store/apps/details?id=paris.wmc.app"><b>Android</b><span>Version 1.26.5</span></a></li><li><div><b>iPhone</b><span>En test, TestFlight</span></div></li></ul>
-<p class="liens"><a href="https://wmc.paris/">Site de l’association</a></p></div>
-<figure class="rendu"><img src="img/rendu-wmc.webp" alt="WMC, à l’écran" loading="lazy"></figure><p class="legende">Écrans de la version en préparation</p></div></article>
-<article class="appli " id="wheelers-fighter-crew" data-appli="{&quot;nom&quot;: &quot;Wheelers Fighter Crew&quot;, &quot;fond&quot;: &quot;#2c1653&quot;, &quot;appareil&quot;: &quot;borne&quot;, &quot;effet&quot;: &quot;tube&quot;, &quot;ecrans&quot;: [&quot;img/combat.webp&quot;], &quot;tons&quot;: []}" style="--fond:#2c1653;--encre:#fff3dc;--n:21;--durees:1">
-<h2 class="geant">Wheelers Fighter Crew</h2>
-<div class="fiche"><div class="dit"><p class="accroche">Le combat en 2D, comme sur borne d’arcade</p><p class="texte">Un jeu de combat dessiné en pixels : neuf combattants, sept décors, des coups spéciaux et des furies.</p>
-<ul class="points"><li>Commandes tactiles et manette</li><li>Téléphone et Android TV</li></ul>
-<ul class="boutiques"><li><div><b>Android</b><span>Bêta privée</span></div></li></ul>
-</div>
-<figure class="rendu"><img src="img/rendu-wheelers-fighter-crew.webp" alt="Wheelers Fighter Crew, à l’écran" loading="lazy"></figure></div></article>
-<article class="appli pair" id="wmc-championship" data-appli="{&quot;nom&quot;: &quot;WMC Championship&quot;, &quot;fond&quot;: &quot;#ffd23f&quot;, &quot;appareil&quot;: &quot;paysage&quot;, &quot;effet&quot;: &quot;tunnel&quot;, &quot;ecrans&quot;: [&quot;img/tunnel.webp&quot;, &quot;img/course-depart.webp&quot;], &quot;tons&quot;: []}" style="--fond:#ffd23f;--encre:#221503;--n:16;--durees:1">
-<h2 class="geant">WMC Championship</h2>
-<div class="fiche"><div class="dit"><p class="accroche">La course de gyroroue en 3D</p><p class="texte">Développé avec Unity. Quatre circuits, dont une boucle dans Paris qui passe sous un tunnel de pierre.</p>
-<ul class="points"><li>Course libre et championnat</li><li>Parties en Wi-Fi à l’essai</li></ul>
-<ul class="boutiques"><li><div><b>Android</b><span>Prototype</span></div></li></ul>
-</div>
-<figure class="rendu"><img src="img/rendu-wmc-championship.webp" alt="WMC Championship, à l’écran" loading="lazy"></figure></div></article>
+<article class="appli" id="vivavoix"><div class="dans">
+<figure><div class="panneau ecrans" style="--fond:#14111a"><img src="img/vv-dicter.webp" alt="Vivavoix, Dicter : Le texte s’écrit pendant que vous parlez, relu et ponctué." loading="lazy" decoding="async"><img src="img/vv-clic.webp" alt="Vivavoix, Un clic : Un bouton Parler apparaît dès que vous arrivez dans un texte." loading="lazy" decoding="async"><img src="img/vv-traduire.webp" alt="Vivavoix, Traduire : Vous parlez français, le texte arrive en anglais, en espagnol ou en allemand." loading="lazy" decoding="async"><img src="img/vv-fenetre.webp" alt="Vivavoix, Placer : La fenêtre d’écoute se déplace, s’étire et retient sa place." loading="lazy" decoding="async"><img src="img/vv-relire.webp" alt="Vivavoix, Relire : Dix voix lisent votre texte avant l’envoi." loading="lazy" decoding="async"><img src="img/vv-horsligne.webp" alt="Vivavoix, Hors ligne : Rien ne sort du PC, rien n’est enregistré." loading="lazy" decoding="async"><img src="img/vv-couleurs.webp" alt="Vivavoix, Personnaliser : Huit couleurs, en clair, en sombre ou comme Windows." loading="lazy" decoding="async"></div><ul class="fonctions"><li><button type="button" aria-pressed="true">Dicter</button></li><li><button type="button" aria-pressed="false">Un clic</button></li><li><button type="button" aria-pressed="false">Traduire</button></li><li><button type="button" aria-pressed="false">Placer</button></li><li><button type="button" aria-pressed="false">Relire</button></li><li><button type="button" aria-pressed="false">Hors ligne</button></li><li><button type="button" aria-pressed="false">Personnaliser</button></li></ul></figure>
+<div class="fiche"><div class="titre"><img class="icone" src="img/vv-icone.webp" alt="" width="56" height="56"><div><h2>Vivavoix</h2><p class="accroche">Le clavier qui écrit ce que vous dites</p></div></div>
+<div class="corps"><p>Une dictée vocale en français pour toutes les applications. Sans connexion, sans compte, sans publicité.</p><ul class="points dire"><li class=ici><b>Dicter</b> Le texte s’écrit pendant que vous parlez, relu et ponctué.</li><li><b>Un clic</b> Un bouton Parler apparaît dès que vous arrivez dans un texte.</li><li><b>Traduire</b> Vous parlez français, le texte arrive en anglais, en espagnol ou en allemand.</li><li><b>Placer</b> La fenêtre d’écoute se déplace, s’étire et retient sa place.</li><li><b>Relire</b> Dix voix lisent votre texte avant l’envoi.</li><li><b>Hors ligne</b> Rien ne sort du PC, rien n’est enregistré.</li><li><b>Personnaliser</b> Huit couleurs, en clair, en sombre ou comme Windows.</li></ul></div>
+<div class="ou-trouver"><ul class="boutiques"><li><a href="https://apps.microsoft.com/detail/9PL1QG3492SG"><b>Windows</b><span>En ligne, 30 décembre 2026</span></a></li><li><div><b>Android</b><span>Version 1.7.1 en essai</span></div></li><li><div><b>iPhone</b><span>En développement</span></div></li></ul><p class="liens"><a href="https://stewerwest.github.io/vivavoix-android/">Site de Vivavoix</a><a href="https://github.com/stewerwest/vivavoix-android">Code source</a></p></div></div>
+</div></article>
+<article class="appli" id="wmc"><div class="dans">
+<figure><div class="panneau telephones" style="--fond:#26060d"><div class="tel"><img src="img/wmc-actu.webp" alt="WMC, écran de l’application" loading="lazy" decoding="async"></div><div class="tel"><img src="img/wmc-rouler.webp" alt="WMC, écran de l’application" loading="lazy" decoding="async"></div><div class="tel"><img src="img/wmc-vehicules.webp" alt="WMC, écran de l’application" loading="lazy" decoding="async"></div></div><figcaption>Écrans de la version en préparation</figcaption></figure>
+<div class="fiche"><div class="titre"><img class="icone" src="img/wmc-icone.webp" alt="" width="56" height="56"><div><h2>WMC</h2><p class="accroche">L’application des Wheelers Master Crew</p></div></div>
+<div class="corps"><p>Tout ce qu’il faut pour rouler ensemble en gyroroue, à Paris et au-delà : préparer la sortie, suivre le groupe, recharger, garder la trace.</p><ul class="points"><li>Agenda et carnet des sorties</li><li>45 221 points de recharge 230 V en France</li><li>Position du groupe en direct</li><li>Chronos des courses</li></ul></div>
+<div class="ou-trouver"><ul class="boutiques"><li><a href="https://play.google.com/store/apps/details?id=paris.wmc.app"><b>Android</b><span>Version 1.26.5</span></a></li><li><div><b>iPhone</b><span>En test, TestFlight</span></div></li></ul><p class="liens"><a href="https://wmc.paris/">Site de l’association</a></p></div></div>
+</div></article>
+<article class="appli" id="maubo"><div class="dans">
+<figure><div class="panneau relief" style="--fond:#0d141a"><img src="img/maubo-3.webp" alt="La photo d’origine" loading="lazy" decoding="async"><canvas width="1280" height="720" data-vues="[&quot;img/maubo-0.webp&quot;, &quot;img/maubo-1.webp&quot;, &quot;img/maubo-2.webp&quot;, &quot;img/maubo-3.webp&quot;, &quot;img/maubo-4.webp&quot;, &quot;img/maubo-5.webp&quot;, &quot;img/maubo-6.webp&quot;]" role="img" aria-label="La même photo, en relief rouge et cyan"></canvas><span class="coupe" aria-hidden="true"></span></div><div class="reglage"><label for="coupe">Photo</label><input type="range" id="coupe" min="0" max="100" value="50" aria-label="Partage entre la photo et le relief"><span>Relief</span></div><figcaption>Photo du circuit de Trappes. Le relief se voit avec des lunettes rouge et cyan.</figcaption></figure>
+<div class="fiche"><div class="titre"><img class="icone" src="img/maubo-icone.svg" alt="" width="56" height="56"><div><h2>Maubo</h2><p class="accroche">Vos photos prennent du relief</p></div></div>
+<div class="corps"><p>L’IA recrée la vue du second œil à partir d’une photo ordinaire. Un nom en hommage à Maurice Bonnet, pionnier français de la photo lenticulaire.</p><ul class="points"><li>Relief rouge et cyan, ou vues côte à côte</li><li>Impression lenticulaire avec mire de réglage</li><li>Animation des points de vue</li></ul></div>
+<div class="ou-trouver"><ul class="boutiques"><li><div><b>Windows</b><span>Version 4, usage privé</span></div></li></ul></div></div>
+</div></article>
+<article class="appli" id="wheelers-fighter-crew"><div class="dans">
+<figure><div class="panneau duel" style="--fond:#1a0904"><div><img src="img/wfc-geode.webp" alt="Wheelers Fighter Crew, en combat" loading="lazy" decoding="async"></div><div><img src="img/wfc-montsouris.webp" alt="Wheelers Fighter Crew, en combat" loading="lazy" decoding="async"></div></div><figcaption>Captures du jeu : la Géode et le parc Montsouris</figcaption></figure>
+<div class="fiche"><div class="titre"><div><h2>Wheelers Fighter Crew</h2><p class="accroche">Le combat en 2D, comme sur borne d’arcade</p></div></div>
+<div class="corps"><p>Un jeu de combat dessiné en pixels, dans les rues et les parcs de Paris. Sur téléphone et sur Android TV.</p><ul class="points"><li>Neuf combattants, sept décors</li><li>Coups spéciaux et furies</li><li>Commandes tactiles et manette</li></ul></div>
+<div class="ou-trouver"><ul class="boutiques"><li><div><b>Android</b><span>Bêta privée</span></div></li></ul></div></div>
+</div></article>
+<article class="appli" id="wmc-championship"><div class="dans">
+<figure><div class="panneau images" style="--fond:#100e14"><img src="img/rush-pilote.webp" alt="WMC Championship, image du jeu" loading="lazy" decoding="async"><img src="img/rush-louvre.webp" alt="WMC Championship, image du jeu" loading="lazy" decoding="async"><img src="img/rush-tuileries.webp" alt="WMC Championship, image du jeu" loading="lazy" decoding="async"></div><figcaption>Écran d’accueil et circuit du Louvre, en développement</figcaption></figure>
+<div class="fiche"><div class="titre"><div><h2>WMC Championship</h2><p class="accroche">La course de gyroroue en 3D</p></div></div>
+<div class="corps"><p>Un jeu de course développé avec Unity : championnat, course libre, objets à lancer, et Paris pour décor.</p><ul class="points"><li>Huit pilotes par course</li><li>Championnat en quatre manches</li><li>Parties en Wi-Fi à l’essai</li></ul></div>
+<div class="ou-trouver"><ul class="boutiques"><li><div><b>Android</b><span>Prototype</span></div></li></ul></div></div>
+</div></article>
 
-<section class="plein ia" id="ia"><div class="dans">
+<section class="plein ia nuit" id="ia"><div class="dans">
 <div class="tete"><h2>Expertise IA</h2><p>Orchestration d’agents Claude et Codex, du cahier des charges à la mise en production.</p></div>
 <div class="ia-corps">
 <figure class="reseau"><svg viewBox="0 0 640 460" role="img" aria-label="Quatre agents, Claude et Codex sur Mac et sur PC, reliés à une décision humaine"></svg></figure>
@@ -114,7 +143,6 @@
 </div></footer>
 <script src="js/gsap/gsap.min.js"></script>
 <script src="js/gsap/ScrollTrigger.min.js"></script>
-<script src="js/trois.js"></script>
 <script src="js/site.js"></script>
 </body>
 </html>

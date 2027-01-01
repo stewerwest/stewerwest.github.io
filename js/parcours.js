@@ -1,11 +1,11 @@
 /* Page Parcours */
 const $ = (s, d = document) => d.querySelector(s), $$ = (s, d = document) => [...d.querySelectorAll(s)];
-const racine = document.documentElement, anime = racine.classList.contains('anime');
+const racine = document.documentElement, anime = racine.classList.contains('anime'), doux = racine.classList.contains('doux'), plein = anime && !doux;
 gsap.registerPlugin(ScrollTrigger); ScrollTrigger.config({ ignoreMobileResize: true });
 const vu = (el, f, o) => new IntersectionObserver(x => f(x[x.length - 1].isIntersecting), o).observe(el);
 
 const mvt = $('#mouvement'); mvt.textContent = anime ? 'Couper les animations' : 'Lancer les animations';
-mvt.addEventListener('click', () => { try { localStorage.setItem('animations', anime ? 'non' : 'oui'); } catch {} scrollTo({ top: 0, behavior: 'instant' }); location.reload(); });
+mvt.addEventListener('click', () => { try { localStorage.setItem('animations', anime ? 'non' : 'oui'); } catch (e) {} scrollTo(0, 0); location.reload(); });
 
 /* Compteur des années */
 const compteur = $('.compteur'), etapes = $$('.etapes > li');
@@ -21,17 +21,17 @@ addEventListener('scroll', annee, { passive: true }); addEventListener('resize',
 const motif = $('.motif'), choix = $$('.motifs button');
 const imprime = nom => {
   const src = `img/${nom}.webp`; for (const b of choix) b.setAttribute('aria-pressed', b.dataset.m === nom);
-  if (!anime) { motif.src = src; return; }
+  if (!plein) { motif.src = src; return; }
   gsap.timeline().to(motif, { clipPath: 'inset(0 0 100% 0)', duration: .35, ease: 'power2.in' }).add(() => { motif.src = src; }).fromTo(motif, { clipPath: 'inset(100% 0 0% 0)' }, { clipPath: 'inset(0% 0 0% 0)', duration: .8, ease: 'power3.out' }, '+=.05');
 };
 for (const b of choix) b.addEventListener('click', () => imprime(b.dataset.m));
 
 /* Nuage de points en relief */
 const toile = $('#nuage'), curseur = $('#profondeur');
-const lance = () => { const n = window.creeNuage(toile, anime); if (!n) { toile.closest('figure').remove(); return; } curseur.addEventListener('input', () => n.relief(curseur.value / 100)); n.relief(curseur.value / 100); vu(toile, oui => n.marche(oui), { threshold: .1 }); };
-document.fonts.load('900 118px Archivo').then(lance, lance);
+const lance = () => { const n = window.creeNuage(toile, plein); if (!n) { toile.closest('.nuage').innerHTML = '<img src="img/kinect-relief.webp" alt="Un joueur vu par un Kinect, en relief rouge et cyan">'; curseur.closest('label').remove(); return; } curseur.addEventListener('input', () => n.relief(curseur.value / 100)); n.relief(curseur.value / 100); vu(toile, oui => n.marche(oui), { threshold: .1 }); };
+document.fonts.load('900 118px Schibsted').then(lance, lance);
 
-if (anime) {
+if (plein) {
   gsap.from('.entete h1', { yPercent: 50, opacity: 0, duration: 1, ease: 'power4.out' });
   gsap.from('.entete .role,.entete .liens', { y: 26, opacity: 0, duration: .8, ease: 'power3.out', stagger: .08, delay: .2 });
   for (const d of $$('.chiffres dd')) {
@@ -40,8 +40,8 @@ if (anime) {
   }
   for (const p of $$('.outil')) gsap.timeline({ scrollTrigger: { trigger: p, start: 'top 82%' } }).from(p, { y: 60, opacity: 0, duration: .8, ease: 'power3.out' }).fromTo($$('.points li', p), { '--coche': 0 }, { '--coche': 1, duration: .4, ease: 'back.out(2)', stagger: .2 }, .5);
   /* GiphaSave : la sauvegarde laisse la place à la restauration */
-  const pile = $$('.pile img')[1]; let tour = null, k = 0;
-  vu($('.pile'), oui => { clearInterval(tour); if (oui) tour = setInterval(() => gsap.to(pile, { clipPath: ++k % 2 ? 'inset(0 0 0 0%)' : 'inset(0 0 0 100%)', duration: 1.1, ease: 'power3.inOut' }), 3600); }, { threshold: .4 });
-  for (const i of $$('.photos img')) { gsap.fromTo(i, { scale: 1.16 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: i.parentNode, start: 'top bottom', end: 'bottom 40%', scrub: true } }); gsap.from(i.parentNode, { clipPath: 'inset(0 0 100% 0 round 12px)', duration: 1.1, ease: 'power3.inOut', scrollTrigger: { trigger: i.parentNode, start: 'top 88%' } }); }
-  for (const h of $$('.saison h3')) gsap.from(h, { xPercent: -30, opacity: 0, ease: 'none', scrollTrigger: { trigger: h, start: 'top bottom', end: 'top 55%', scrub: true } });
+  const pile = $$('.pile img')[1]; let tour = null, k = 0; gsap.set(pile, { visibility: 'visible', clipPath: 'inset(0% 0% 0% 100%)' });
+  vu($('.pile'), oui => { clearInterval(tour); if (oui) tour = setInterval(() => gsap.to(pile, { clipPath: ++k % 2 ? 'inset(0% 0% 0% 0%)' : 'inset(0% 0% 0% 100%)', duration: 1.1, ease: 'expo.inOut' }), 3600); }, { threshold: .4 });
+  for (const i of $$('.photos img')) { gsap.fromTo(i, { scale: 1.16 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: i.parentNode, start: 'top bottom', end: 'bottom 40%', scrub: true } }); gsap.from(i.parentNode, { clipPath: 'inset(14% 10% 14% 10%)', duration: 1.1, ease: 'power3.inOut', scrollTrigger: { trigger: i.parentNode, start: 'top 88%' } }); }
+  for (const h of $$('.saison h3')) gsap.from(h.parentNode, { y: 36, opacity: 0, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: h, start: 'top 94%' } });
 }

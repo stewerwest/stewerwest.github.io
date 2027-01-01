@@ -1,0 +1,35 @@
+{
+  "nom": "Wheelers Fighter Crew",
+  "genre": "Jeu de combat",
+  "accroche": "Le combat en 2D, comme sur borne d’arcade",
+  "texte": "Un jeu de combat dessiné en pixels, dans les rues et les parcs de Paris. Sur téléphone et sur Android TV.",
+  "couleurs": {
+    "fond": "#2c1653",
+    "encre": "#fff3dc"
+  },
+  "boutiques": [
+    {
+      "type": "manuel",
+      "nom": "Android",
+      "etape": 3,
+      "statut": "Bêta privée"
+    }
+  ],
+  "chantier": "Version 0.9, avec le moteur Godot, en bêta privée sur téléphone et sur Android TV.",
+  "liens": [],
+  "scene": {
+    "image": "img/scene-wfc",
+    "fond": "#1a0904"
+  },
+  "visuel": "duel",
+  "ecrans": [
+    "img/wfc-geode.webp",
+    "img/wfc-montsouris.webp"
+  ],
+  "legende": "Captures du jeu : la Géode et le parc Montsouris",
+  "points": [
+    "Neuf combattants, sept décors",
+    "Coups spéciaux et furies",
+    "Commandes tactiles et manette"
+  ]
+}
