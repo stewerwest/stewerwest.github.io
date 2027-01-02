@@ -15,6 +15,8 @@ Copier un fichier de `applis/`, lui donner le numéro suivant, changer les texte
 
 Chaque jour, `outils/maj.py` interroge le Microsoft Store, Google Play et l'App Store. Une appli passe à « En ligne » dès qu'elle est en ligne, avec son lien, sa version et sa date quand le magasin les donne.
 
+- `logiciel` (facultatif) : écrans du logiciel sous le panneau, `image` et `texte`.
+
 ## Les animations
 
 Elles n'utilisent ni WebGL ni vidéo : Chrome, Edge, Firefox et Safari les affichent toutes. Si l'appareil demande moins de mouvement, la page passe en fondus et propose un bouton pour tout activer.

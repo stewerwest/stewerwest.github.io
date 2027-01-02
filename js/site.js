@@ -175,7 +175,7 @@ if (plein) {
     if (matchMedia('(hover:hover)').matches) d.addEventListener('pointermove', e => { const r = d.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5; gsap.to($('img', a), { x: x * -34, scale: 1.07, duration: .8, ease: 'power2.out', overwrite: 'auto' }); gsap.to($('img', b), { x: x * 34, scale: 1.07, duration: .8, ease: 'power2.out', overwrite: 'auto' }); });
     else gsap.fromTo($$('img', d), { scale: 1.1 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: d, start: 'top bottom', end: 'bottom top', scrub: true } });
   }
-  for (const t of $$('.tete > *,.trio article,.fenetre,.ia-principal')) gsap.from(t, { y: 44, opacity: 0, duration: .85, ease: 'power3.out', clearProps: 'all', scrollTrigger: { trigger: t, start: 'top 92%' } });
+  for (const t of $$('.tete > *,.logiciel figure,.trio article,.fenetre,.ia-principal')) gsap.from(t, { y: 44, opacity: 0, duration: .85, ease: 'power3.out', clearProps: 'all', scrollTrigger: { trigger: t, start: 'top 92%' } });
   if (matchMedia('(hover:hover)').matches) laScene.addEventListener('pointermove', e => { const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5; gsap.to('.vues', { x: x * -18, rotationY: 0, duration: 1.2, ease: 'power2.out', overwrite: false }); gsap.to('.vue.ici .mot', { x: x * 12, y: y * 8, duration: 1.2, ease: 'power2.out', overwrite: 'auto' }); });
 }
 addEventListener('load', () => ScrollTrigger.refresh());

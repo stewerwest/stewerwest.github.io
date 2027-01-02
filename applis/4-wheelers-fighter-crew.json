@@ -2,7 +2,7 @@
   "nom": "Wheelers Fighter Crew",
   "genre": "Jeu de combat",
   "accroche": "Le combat en 2D, comme sur borne d’arcade",
-  "texte": "Un jeu de combat dessiné en pixels, dans les rues et les parcs de Paris. Sur téléphone et sur Android TV.",
+  "texte": "Un jeu de combat dessiné en pixels, des quais de Seine à une brasserie de Plzeň. Sur téléphone et sur Android TV.",
   "couleurs": {
     "fond": "#2c1653",
     "encre": "#fff3dc"
@@ -23,12 +23,12 @@
   },
   "visuel": "duel",
   "ecrans": [
-    "img/wfc-geode.webp",
-    "img/wfc-montsouris.webp"
+    "img/wfc-furie.webp",
+    "img/wfc-drakkar.webp"
   ],
-  "legende": "Captures du jeu : la Géode et le parc Montsouris",
+  "legende": "Version 0.9 : une furie dans la brasserie, et le drakkar sur la Seine",
   "points": [
-    "Neuf combattants, sept décors",
+    "Neuf combattants",
     "Coups spéciaux et furies",
     "Commandes tactiles et manette"
   ]

@@ -200,6 +200,8 @@ def section(a, etats, i):
     sous = f'<figcaption>{e(a["legende"])}</figcaption>' if a.get("legende") else ""
     if a["visuel"] == "relief":
         sous = f'<div class="reglage"><label for="coupe">Photo</label><input type="range" id="coupe" min="0" max="100" value="50" aria-label="Partage entre la photo et le relief"><span>Relief</span></div>' + sous
+    if a.get("logiciel"):
+        sous += '<div class="logiciel">' + "".join(f'<figure><img src="{e(x["image"])}" alt="{e(a["nom"])} : {e(x["texte"])}" width="1800" height="951" loading="lazy" decoding="async"><figcaption>{e(x["texte"])}</figcaption></figure>' for x in a["logiciel"]) + "</div>"
     if fonctions:
         sous = '<ul class="fonctions">' + "".join(f'<li><button type="button" aria-pressed="{"false" if k else "true"}">{e(f["nom"])}</button></li>' for k, f in enumerate(fonctions)) + "</ul>" + sous
         detail = '<ul class="points dire">' + "".join(f"<li{' class=ici' if not k else ''}><b>{e(f['nom'])}</b> {e(f['texte'])}</li>" for k, f in enumerate(fonctions)) + "</ul>"

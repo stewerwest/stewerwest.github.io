@@ -20,9 +20,9 @@
   ],
   "legende": "Photo du circuit de Trappes. Le relief se voit avec des lunettes rouge et cyan.",
   "points": [
-    "Relief rouge et cyan, ou vues côte à côte",
-    "Impression lenticulaire avec mire de réglage",
-    "Animation des points de vue"
+    "Relief réglable, avec aperçu en direct",
+    "Impression lenticulaire : feuille, pas et nombre de vues",
+    "Lecture en 3D dans des lunettes d’affichage"
   ],
   "couleurs": {
     "fond": "#0f8c9c",
@@ -33,9 +33,19 @@
       "type": "manuel",
       "nom": "Windows",
       "etape": 2,
-      "statut": "Version 4, usage privé"
+      "statut": "Version 4.11, usage privé"
     }
   ],
   "chantier": "Studio photo et impression lenticulaire en cours de mise au point.",
-  "liens": []
+  "liens": [],
+  "logiciel": [
+    {
+      "image": "img/maubo-studio.webp",
+      "texte": "Le studio, en rouge et cyan"
+    },
+    {
+      "image": "img/maubo-impression.webp",
+      "texte": "L’impression lenticulaire"
+    }
+  ]
 }

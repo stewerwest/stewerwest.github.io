@@ -2,7 +2,7 @@
   "nom": "WMC Championship",
   "genre": "Jeu de course",
   "accroche": "La course de gyroroue en 3D",
-  "texte": "Un jeu de course développé avec Unity : championnat, course libre, objets à lancer, et Paris pour décor.",
+  "texte": "Un jeu de course développé avec Unity. Championnat, course libre, objets à lancer, et des circuits à Paris, dans les Alpes et à New York.",
   "couleurs": {
     "fond": "#d98a00",
     "encre": "#221503"
@@ -15,19 +15,20 @@
       "statut": "Prototype"
     }
   ],
-  "chantier": "Circuit du Louvre en préparation, parties à plusieurs en Wi-Fi à l’essai.",
+  "chantier": "Circuits de Paris, des Alpes et de New York en développement, parties à plusieurs en Wi-Fi à l’essai.",
   "liens": [],
   "scene": {
     "image": "img/scene-rush",
-    "fond": "#100e14"
+    "fond": "#0e1218"
   },
   "visuel": "images",
   "ecrans": [
-    "img/rush-pilote.webp",
-    "img/rush-louvre.webp",
-    "img/rush-tuileries.webp"
+    "img/rush-alpes.webp",
+    "img/rush-new-york.webp",
+    "img/rush-paris.webp",
+    "img/rush-arceau.webp"
   ],
-  "legende": "Écran d’accueil et circuit du Louvre, en développement",
+  "legende": "Images du jeu : les Alpes, New York et Paris, en développement",
   "points": [
     "Huit pilotes par course",
     "Championnat en quatre manches",

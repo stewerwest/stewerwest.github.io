@@ -92,10 +92,12 @@ html:not(.anime) .images>img+img{visibility:hidden}
 .coupe{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;pointer-events:none}
 .coupe::after{content:"";position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Cpath d='M18 16l-7 7 7 7M28 16l7 7-7 7' fill='none' stroke='%2313161b' stroke-width='2.500' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 .reglage{display:flex;align-items:center;gap:14px;margin-top:10px;font-weight:600;max-width:460px}.reglage input{flex:1;min-width:0;min-height:44px;accent-color:#0b7f8e}
+.logiciel{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}.logiciel img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 0 0 1px rgba(16,19,24,.12),0 18px 40px -22px rgba(16,19,24,.45)}
+@media(max-width:700px){.logiciel{grid-template-columns:1fr}.logiciel figure+figure{display:none}}
 .duel>div{position:absolute;top:0;bottom:0;width:58%;overflow:hidden}
 .duel>div:first-child{left:0;-webkit-clip-path:polygon(0 0,92% 0,80% 100%,0 100%);clip-path:polygon(0 0,92% 0,80% 100%,0 100%)}
 .duel>div:last-child{right:0;-webkit-clip-path:polygon(21% 0,100% 0,100% 100%,9% 100%);clip-path:polygon(21% 0,100% 0,100% 100%,9% 100%)}
-.duel img{width:100%;height:100%;object-fit:cover;object-position:60% 60%}.duel>div:last-child img{object-position:20% 60%}
+.duel img{width:100%;height:100%;object-fit:cover;object-position:60% 60%}.duel>div:last-child img{object-position:20% 60%}.duel>div:first-child img{object-position:8% 60%}
 .telephones{background:radial-gradient(ellipse 60% 80% at 50% 45%,#c81a33,#4c0a17 75%,#26060d)}
 .tel{position:absolute;top:12%;left:50%;width:min(25%,330px);margin-left:calc(min(25%,330px)*-.5);border-radius:clamp(20px,2.7vw,40px);border:clamp(4px,.55vw,8px) solid #0b0d12;box-shadow:0 0 0 1.5px #6b7280,0 30px 60px #0000008c;overflow:hidden;background:#0b0d12}
 .tel img{width:100%}
@@ -223,7 +225,7 @@ section.relief label{display:flex;align-items:center;gap:14px;min-height:44px;fo
 .activer{top:auto;bottom:calc(46% + 8px);font-size:15px}
 .pistes li{grid-template-columns:70px minmax(0,1fr);gap:8px 14px}.ou{grid-column:2;margin-top:-4px;display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline}
 .panneau{height:auto;padding-top:78%}.panneau.ecrans>img{object-position:92% 40%}.panneau.relief>img,.panneau.relief canvas{object-position:68% 40%}
-.duel>div{width:60%}.tel{width:38%;margin-left:-19%;border-radius:22px}.tel:nth-child(1){left:17%;top:22%}.tel:nth-child(3){left:83%;top:22%}
+.duel>div{width:60%}.duel>div:first-child img{object-position:60% 60%}.duel>div:last-child img{object-position:96% 60%}.tel{width:38%;margin-left:-19%;border-radius:22px}.tel:nth-child(1){left:17%;top:22%}.tel:nth-child(3){left:83%;top:22%}
 .fonctions{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--bord)*-1);padding:2px var(--bord) 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.fonctions::-webkit-scrollbar{display:none}.fonctions li{flex:none}
 .fiche{grid-template-columns:minmax(0,1fr);gap:16px}.icone{width:52px;height:52px}
 .ia-corps,.vitrine,.outil,.outil:nth-child(even),.poste,.relief .dans,.atelier .dans,.saisons,.saison:last-child .photos,.savoirs{grid-template-columns:minmax(0,1fr)}
