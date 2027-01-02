@@ -3,7 +3,7 @@
   "genre": "Photo en relief",
   "accroche": "Vos photos prennent du relief",
   "texte": "L’IA recrée la vue du second œil à partir d’une photo ordinaire. Un nom en hommage à Maurice Bonnet, pionnier français de la photo lenticulaire.",
-  "icone": "img/maubo-icone.svg",
+  "icone": "img/maubo-logo.svg",
   "scene": {
     "image": "img/scene-maubo",
     "fond": "#0d141a"
